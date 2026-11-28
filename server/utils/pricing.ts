@@ -51,13 +51,23 @@ export function tierPriceFor(
   return match ? match.price : basePrice
 }
 
-/** Validate a coupon against a subtotal. Returns a structured result (never throws). */
-export function applyCoupon(subtotal: number, coupon: CouponLike | null | undefined, now: Date = new Date()): CouponResult {
+/**
+ * Validate a coupon against a subtotal. Returns a structured result (never throws).
+ * `userUsage` is how many times the caller has already consumed this coupon —
+ * used to enforce `per_user_limit` server-side at both attach and checkout time.
+ */
+export function applyCoupon(
+  subtotal: number,
+  coupon: CouponLike | null | undefined,
+  now: Date = new Date(),
+  userUsage = 0
+): CouponResult {
   if (!coupon) return { ok: false, reason: 'not_found' }
   if (coupon.status !== 'active') return { ok: false, reason: 'disabled' }
   if (coupon.starts_at && coupon.starts_at > now) return { ok: false, reason: 'not_started' }
   if (coupon.ends_at && coupon.ends_at < now) return { ok: false, reason: 'expired' }
   if (coupon.usage_limit != null && coupon.used_count >= coupon.usage_limit) return { ok: false, reason: 'usage_limit' }
+  if (coupon.per_user_limit != null && userUsage >= coupon.per_user_limit) return { ok: false, reason: 'per_user_limit' }
   if (coupon.min_subtotal != null && subtotal < coupon.min_subtotal) return { ok: false, reason: 'min_subtotal' }
 
   if (coupon.kind === 'free_shipping') return { ok: true, discount: 0, freeShipping: true }

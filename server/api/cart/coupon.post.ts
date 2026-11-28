@@ -11,7 +11,11 @@ export default defineEventHandler(async event => {
   const code = String(body.code).trim()
   const coupon = await prisma.coupon.findUnique({ where: { code } })
   const subtotal = cart.items.reduce((sum, i) => sum + i.quantity * i.unit_price, 0)
-  const result = applyCoupon(subtotal, coupon)
+  // Enforce per-user limits at attach time too (orders carry coupon_code).
+  const userUsage = coupon?.per_user_limit != null && cart.user_id
+    ? await prisma.order.count({ where: { user_id: cart.user_id, coupon_code: coupon.code, status: { not: 'cancelled' } } })
+    : 0
+  const result = applyCoupon(subtotal, coupon, new Date(), userUsage)
   if (!result.ok || !coupon) {
     throw badRequest(`Coupon rejected: ${result.reason ?? 'invalid'}`)
   }

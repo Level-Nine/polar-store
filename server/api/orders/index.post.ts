@@ -10,7 +10,8 @@ export default defineEventHandler(async event => {
   const cart = await getOrCreateCart(event)
   if (cart.items.length === 0) throw badRequest('Your cart is empty')
 
-  // Revalidate stock + prices server-side
+  // Revalidate stock + prices server-side; refresh stale cart line prices so
+  // the order can never be placed at an old/tampered unit price.
   for (const item of cart.items) {
     const stock = item.variant_id
       ? (await prisma.productVariant.findUnique({ where: { id: item.variant_id } }))?.stock ?? 0
@@ -19,11 +20,31 @@ export default defineEventHandler(async event => {
       throw badRequest(`Insufficient stock for ${item.product.title}`)
     }
     if (item.product.status !== 'active') throw badRequest(`${item.product.title} is no longer available`)
+    const currentPrice = item.variant_id
+      ? item.product.variants?.find((v: any) => v.id === item.variant_id)?.price ?? item.product.price
+      : item.product.price
+    if (item.unit_price !== currentPrice) {
+      await prisma.cartItem.update({ where: { id: item.id }, data: { unit_price: currentPrice } })
+      item.unit_price = currentPrice
+    }
   }
 
   const totals = await cartTotals(cart)
   const singleStoreIds = [...new Set(cart.items.map(i => i.product.store_id).filter(Boolean))] as string[]
   const storeId = singleStoreIds.length === 1 ? singleStoreIds[0] : null
+
+  // Enforce coupon validity (incl. per-user limits) at checkout, atomically
+  // consuming one usage when the order is created.
+  let appliedCouponCode: string | null = cart.coupon_code
+  if (appliedCouponCode) {
+    const subtotal = cart.items.reduce((sum, i) => sum + i.quantity * i.unit_price, 0)
+    const coupon = await prisma.coupon.findUnique({ where: { code: appliedCouponCode } })
+    const userUsage = await prisma.order.count({
+      where: { user_id: auth.userId, coupon_code: appliedCouponCode, status: { not: 'cancelled' } }
+    })
+    const res = applyCoupon(subtotal, coupon, new Date(), userUsage)
+    if (!res.ok) appliedCouponCode = null
+  }
 
   const order = await prisma.order.create({
     data: {
@@ -38,7 +59,7 @@ export default defineEventHandler(async event => {
       shipping: totals.shipping,
       tax: totals.tax,
       total: totals.total,
-      coupon_code: cart.coupon_code,
+      coupon_code: appliedCouponCode,
       shipping_address: body?.address ? JSON.stringify(body.address) : null,
       notes: body?.notes ? String(body.notes).slice(0, 1000) : null,
       items: {
@@ -60,6 +81,11 @@ export default defineEventHandler(async event => {
   })
 
   await appendStatusEvent(order.id, 'pending', 'Order placed', auth.userId)
+
+  // Consume one coupon usage (increment used_count so global limits apply).
+  if (appliedCouponCode) {
+    await prisma.coupon.update({ where: { code: appliedCouponCode }, data: { used_count: { increment: 1 } } })
+  }
 
   // Decrement stock + ledger, honoring a stock race as best-effort
   for (const item of cart.items) {

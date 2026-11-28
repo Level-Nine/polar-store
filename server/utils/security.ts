@@ -4,6 +4,32 @@ import { createError, deleteCookie, getCookie, setCookie, type H3Event } from 'h
 import { prisma } from './db'
 import { DEFAULT_ROLES } from '../../packages/database/src/roles'
 
+/** Resolve a client IP, honoring proxy headers only when explicitly trusted. */
+export function isTrustedProxy(remoteAddress: string | null | undefined): boolean {
+  const raw = process.env.TRUSTED_PROXY_IPS ?? ''
+  const entries = raw.split(/[,\s]+).map(s => s.trim()).filter(Boolean)
+  if (!remoteAddress) return false
+  if (entries.length === 0) {
+    // Default: loopback only (local dev / same-host reverse proxy).
+    return /^(::1|127\.0\.0\.[0-9]+|::ffff:127\.0\.0\.[0-9]+)$/.test(remoteAddress)
+  }
+  return entries.some(e => e === remoteAddress || e === '*')
+}
+
+/**
+ * Best-effort client IP for logging/rate limiting. Spoofable when the request
+ * does not come through a trusted proxy — never use for hard allowlists.
+ */
+export function clientIp(event: H3Event): string | null {
+  const remote = event.node.req.socket.remoteAddress ?? null
+  if (!isTrustedProxy(remote)) return remote
+  return (
+    (event.node.req.headers['cf-connecting-ip'] as string)?.trim() ||
+    (event.node.req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
+    remote
+  )
+}
+
 export const SESSION_COOKIE = 'sf_session'
 export const REFRESH_COOKIE = 'sf_refresh'
 export const GUEST_COOKIE = 'sf_guest'
@@ -120,7 +146,7 @@ export async function issueSession(
       user_id: user.id,
       token_hash: sha256(refreshRaw),
       expires_at: new Date(Date.now() + cfg.refreshTtl * 1000),
-      ip: (event.node.req.headers['x-forwarded-for'] as string) ?? event.node.req.socket.remoteAddress ?? null,
+      ip: clientIp(event),
       user_agent: (event.node.req.headers['user-agent'] as string) ?? null
     }
   })

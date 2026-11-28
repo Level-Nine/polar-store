@@ -114,25 +114,54 @@ export async function removeCartItem(event: H3Event, itemId: string) {
   return getCartPayload(event)
 }
 
-/** Compute totals for a cart (coupon, shipping, tax hook). */
+/** How many orders the given user has already consumed this coupon code on. */
+async function couponUserUsage(code: string, userId: string | null | undefined): Promise<number> {
+  if (!userId) return 0
+  return prisma.order.count({ where: { user_id: userId, coupon_code: code, status: { not: 'cancelled' } } })
+}
+
+/**
+ * Compute totals for a cart (coupon, shipping, tax hook).
+ * Prices are re-validated against the live catalog at quote time so a stale
+ * cart row can never be used to purchase at an old (or tampered) price.
+ */
 export async function cartTotals(cart: CartWithItems): Promise<Totals> {
-  const lines = cart.items.map(i => ({
+  // Re-price every line from current product/variant data (server-side truth).
+  const freshPrices = await currentLinePrices(cart.items)
+  const lines = cart.items.map((i, idx) => ({
     productId: i.product_id,
     variantId: i.variant_id,
     quantity: i.quantity,
-    unitPrice: i.unit_price
+    unitPrice: freshPrices[idx] ?? i.unit_price
   }))
   const subtotal = lines.reduce((sum, l) => sum + l.quantity * l.unitPrice, 0)
   let coupon = null as any
+  let userUsage = 0
   if (cart.coupon_code) {
     coupon = await prisma.coupon.findUnique({ where: { code: cart.coupon_code } })
+    userUsage = await couponUserUsage(cart.coupon_code, cart.user_id)
   }
-  const res = applyCoupon(subtotal, coupon)
+  const res = applyCoupon(subtotal, coupon, new Date(), userUsage)
   return quoteTotals({
     subtotal,
-    couponDiscount: res.discount ?? 0,
-    freeShipping: !!res.freeShipping
+    couponDiscount: res.ok ? res.discount ?? 0 : 0,
+    freeShipping: res.ok ? !!res.freeShipping : false
   })
+}
+
+/** Resolve the authoritative unit price for each cart line right now. */
+async function currentLinePrices(items: any[]): Promise<number[]> {
+  const productIds = [...new Set(items.map(i => i.product_id).filter(Boolean))] as string[]
+  const variantIds = [...new Set(items.map(i => i.variant_id).filter(Boolean))] as string[]
+  const [products, variants] = await Promise.all([
+    prisma.product.findMany({ where: { id: { in: productIds } }, select: { id: true, price: true } }),
+    variantIds.length
+      ? prisma.productVariant.findMany({ where: { id: { in: variantIds } }, select: { id: true, price: true, product_id: true } })
+      : Promise.resolve([] as any[])
+  ])
+  const productById = new Map(products.map(p => [p.id, p.price]))
+  const variantById = new Map(variants.map(v => [v.id, v.price]))
+  return items.map(i => (i.variant_id ? variantById.get(i.variant_id) : undefined) ?? productById.get(i.product_id) ?? i.unit_price)
 }
 
 /** Full cart payload returned by every cart endpoint. */
