@@ -1,0 +1,17 @@
+{
+  "name": "@store/affiliate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Affiliate portal (port 3004).",
+  "scripts": {
+    "dev": "nuxt dev --port 3004",
+    "build": "nuxt build",
+    "preview": "nuxt preview --port 3004"
+  },
+  "dependencies": {
+    "nuxt": "^3.17.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  }
+}

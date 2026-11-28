@@ -1,0 +1,17 @@
+{
+  "name": "@store/courier",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Courier portal (port 3003).",
+  "scripts": {
+    "dev": "nuxt dev --port 3003",
+    "build": "nuxt build",
+    "preview": "nuxt preview --port 3003"
+  },
+  "dependencies": {
+    "nuxt": "^3.17.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  }
+}

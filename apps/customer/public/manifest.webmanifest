@@ -1,0 +1,19 @@
+{
+  "name": "Store Front — Multi-Vendor Marketplace",
+  "short_name": "StoreFront",
+  "description": "Multi-vendor e-commerce marketplace with wholesale, affiliate program and AI search.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1020",
+  "theme_color": "#4f6bff",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
