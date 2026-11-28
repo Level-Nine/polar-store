@@ -1,0 +1,45 @@
+{
+  "name": "store_front",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "server",
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm run dev --workspace @store/server",
+    "dev:customer": "npm run dev --workspace @store/customer",
+    "dev:vendor": "npm run dev --workspace @store/vendor",
+    "dev:courier": "npm run dev --workspace @store/courier",
+    "dev:affiliate": "npm run dev --workspace @store/affiliate",
+    "dev:admin": "npm run dev --workspace @store/admin",
+    "dev:super_admin": "npm run dev --workspace @store/super_admin",
+    "build": "npm run build --workspaces --if-present",
+    "start:server": "npm run start --workspace @store/server",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "postinstall": "prisma generate --schema packages/database/prisma/schema.prisma",
+    "db:generate": "prisma generate --schema packages/database/prisma/schema.prisma",
+    "db:push": "prisma db push --schema packages/database/prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema packages/database/prisma/schema.prisma",
+    "db:deploy": "prisma migrate deploy --schema packages/database/prisma/schema.prisma",
+    "seed:roles": "tsx packages/database/scripts/seed_roles.ts",
+    "seed:grocery": "tsx packages/database/scripts/seed_grocery.ts"
+  },
+  "devDependencies": {
+    "@nuxt/test-utils": "^3.18.0",
+    "@prisma/client": "^6.7.0",
+    "@types/node": "^26.6.4",
+    "happy-dom": "^17.4.4",
+    "prisma": "^6.7.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}

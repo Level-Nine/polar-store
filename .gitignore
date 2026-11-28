@@ -1,0 +1,26 @@
+node_modules
+
+*.env
+
+# Nuxt / Nitro
+.nuxt
+.nitro
+.output
+dist
+
+# Database (SQLite dev/test)
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Tests
+tests/.base-url
+coverage
+
+# Logs — log files live in logs/ and are never committed
+/logs/*
+!logs/.gitkeep
+*.log
+
+/.vscode/*
