@@ -1,0 +1,7 @@
+{
+  "name": "@store/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared client code: useAuth composable, money/time/validation/pagination utils. Consumed as source by every app via imports.dirs in nuxt.config — no build step."
+}

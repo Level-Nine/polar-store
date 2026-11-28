@@ -1,0 +1,10 @@
+{
+  "name": "@store/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared design system: store.css + cross-portal Vue components. Consumed as source by every app via its nuxt.config (components/css paths) — no build step.",
+  "peerDependencies": {
+    "vue": "^3.5.13"
+  }
+}
