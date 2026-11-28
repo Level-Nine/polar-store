@@ -1,0 +1,21 @@
+{
+  "name": "@store/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The single shared backend: standalone Nitro API server serving all six portals.",
+  "scripts": {
+    "dev": "nitro dev --port 4000",
+    "build": "nitro build",
+    "start": "node .output/server/index.mjs",
+    "prepare:types": "nitro prepare"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.7.0",
+    "bcryptjs": "^3.0.2",
+    "h3": "^1.15.11"
+  },
+  "devDependencies": {
+    "nitropack": "^2.13.4"
+  }
+}
