@@ -1,0 +1,2963 @@
+================================================================================
+        COMPLETE FEATURE SPECIFICATIONS - ALL SIDES - CONSOLIDATED EDITION
+          STANDARD ECOMMERCE + WHOLESALE + AFFILIATE + AI SEARCH/CHATBOT
+================================================================================
+
+This file consolidates all side-specific feature specifications plus the shared
+UI/UX and Articles & Content specifications (originally rules/ui_features.txt)
+into one document. Each spec is a PART, presented in order. Section numbering is
+preserved from the original files, so numbering restarts within each part.
+
+MASTER TABLE OF CONTENTS
+--------------------------------------------------------------------------------
+PART I   SUPER ADMIN (PLATFORM OWNER) FEATURES                    20 sections
+PART II  ADMIN-SIDE FEATURES                                      39 sections
+PART III VENDOR / SHOP OWNER (MANUFACTURER) FEATURES              20 sections
+PART IV  CLIENT-SIDE FEATURES                                     34 sections
+PART V   COURIER-SIDE FEATURES                                    27 sections
+PART VI  AFFILIATE-SIDE FEATURES                                  20 sections
+PART VII  UI / UX FEATURES (SHARED DESIGN SYSTEM)                 10 sections
+PART VIII ARTICLES & CONTENT FEATURES                             12 sections
+--------------------------------------------------------------------------------
+Total: 182 sections
+================================================================================
+
+================================================================================
+ PART I - SUPER ADMIN (PLATFORM OWNER) FEATURES
+================================================================================
+
+================================================================================
+                 SUPER ADMIN (PLATFORM OWNER) FEATURES - COMPLETE EDITION
+          STANDARD ECOMMERCE + WHOLESALE + AFFILIATE + AI SEARCH/CHATBOT
+================================================================================
+
+The Super Admin panel is operated by the platform owner (the SaaS provider)
+and sits above every individual store's Admin panel. It manages:
+- All tenant stores (merchants) running on the platform
+- Platform-wide billing, infrastructure, AI usage and compliance
+- Global oversight of couriers, affiliates and marketplace-level operations
+- Platform configuration that individual store admins cannot change
+
+================================================================================
+
+1. SUPER ADMIN AUTHENTICATION & SECURITY
+================================================================================
+1.1 Super Admin Login (email/password)
+1.2 Mandatory Two-Factor Authentication (2FA)
+1.3 Hardware Security Key Support (FIDO2/WebAuthn)
+1.4 Single Sign-On (corporate identity provider)
+1.5 IP Whitelisting for Platform Console Access
+1.6 Password Policy Enforcement
+1.7 Session Timeout and Auto-Lock
+1.8 Active Session Management (view/revoke across devices)
+1.9 Full Login and Access Audit Log
+1.10 Failed Login Lockout and Alerting
+1.11 Emergency "Break Glass" Access Procedure (logged, time-limited)
+
+================================================================================
+
+2. PLATFORM STAFF & ROLE MANAGEMENT
+================================================================================
+2.1 Platform Staff Account Creation (invite by email)
+2.2 Role-Based Access Control (Super Admin, Platform Support, Billing Ops,
+    Trust & Safety, Infrastructure, Compliance Officer)
+2.3 Custom Role and Permission Builder (per-module, per-tenant scope)
+2.4 Staff Activity and Change Log
+2.5 Activate / Deactivate / Offboard Platform Staff
+2.6 Delegated Admin Access (temporary elevated access, auto-expiring)
+2.7 Approval Workflows for Sensitive Actions (tenant suspension, mass refunds)
+2.8 Department / Team Assignment
+2.9 Staff Performance Overview (tickets, tenants managed)
+
+================================================================================
+
+3. TENANT (STORE) MANAGEMENT
+================================================================================
+3.1 Tenant List (all stores on the platform, search/filter/sort)
+3.2 Tenant Onboarding Wizard (create new store instance)
+3.3 Tenant Detail View (plan, usage, owner, status, history)
+3.4 Tenant Status Control (active, trial, suspended, terminated)
+3.5 Tenant Impersonation (log in as store admin for support, fully logged)
+3.6 Tenant Domain / Subdomain Management
+3.7 Tenant Feature Flag Control (enable/disable modules per store:
+    wholesale, affiliate, AI search, AI chatbot, AI image search)
+3.8 Tenant Resource Limits (storage, bandwidth, API calls, product count)
+3.9 Tenant Data Export / Migration Tools
+3.10 Tenant Deletion / Offboarding Workflow (with data retention rules)
+3.11 Tenant Health Score (usage, support tickets, payment status)
+3.12 Multi-Store / Franchise Grouping (tenants under one parent account)
+3.13 Tenant Notes and Internal Tags
+3.14 Tenant Onboarding Progress Tracker
+3.15 Custom Tenant Contracts / SLA Terms
+
+================================================================================
+
+4. SUBSCRIPTION PLANS & BILLING (PLATFORM REVENUE)
+================================================================================
+4.1 Subscription Plan Builder (tiers, features, limits, pricing)
+4.2 Add-On Module Pricing (wholesale, affiliate, AI features)
+4.3 Usage-Based Billing Rules (per order, per AI query, per GB storage)
+4.4 Tenant Subscription Assignment and Upgrades/Downgrades
+4.5 Trial Period Configuration
+4.6 Invoice Generation for Tenants
+4.7 Payment Gateway Configuration (platform-level billing)
+4.8 Failed Payment / Dunning Management
+4.9 Tenant Payment Method Management
+4.10 Revenue Recognition Reports
+4.11 Coupon / Discount Codes for Plan Signup
+4.12 Platform Take-Rate / Commission Configuration (transaction fees)
+4.13 Proration and Plan Change Billing Logic
+4.14 Tax Handling for Platform Billing (by tenant country)
+4.15 Churn and Cancellation Tracking
+4.16 Refund Management for Tenant Billing
+
+================================================================================
+
+5. PLATFORM-WIDE ANALYTICS & REPORTING
+================================================================================
+5.1 Platform Revenue Dashboard (MRR, ARR, growth rate)
+5.2 Tenant Growth and Churn Analytics
+5.3 GMV (Gross Merchandise Value) Across All Tenants
+5.4 Active Tenants / Active Users Metrics
+5.5 Feature Adoption Reports (who uses wholesale, affiliate, AI features)
+5.6 Top Performing Tenants (by revenue, orders, growth)
+5.7 AI Feature Usage and Cost Reports (search, image search, chatbot, tokens)
+5.8 Cohort Analysis (tenant retention by signup period)
+5.9 Support Ticket Volume and Resolution Analytics
+5.10 Infrastructure Cost vs Revenue Reports
+5.11 Custom Report Builder (cross-tenant)
+5.12 Scheduled Executive Reports (email digest)
+5.13 Data Export (CSV, Excel, BI tool integration)
+5.14 Forecasting and Capacity Planning
+
+================================================================================
+
+6. PLATFORM CONFIGURATION & GLOBAL SETTINGS
+================================================================================
+6.1 Global Feature Flags (roll out new features to all/select tenants)
+6.2 Default Store Templates and Themes Library
+6.3 Global Currency and Language Support List
+6.4 Global Shipping Carrier Integrations (available to all tenants)
+6.5 Global Payment Gateway Integrations (available to all tenants)
+6.6 Default Terms of Service / Privacy Policy Templates for Tenants
+6.7 Platform Branding vs White-Label Settings per Tenant
+6.8 API Rate Limit Defaults (per plan tier)
+6.9 Maintenance Mode (platform-wide or per-tenant)
+6.10 Global Notification and Email Sender Settings
+6.11 Platform-Wide Announcement Banner (to all store admins)
+
+================================================================================
+
+7. AI PLATFORM MANAGEMENT
+================================================================================
+7.1 AI Provider Configuration (model selection, API keys, fallback providers)
+7.2 AI Feature Enablement per Plan Tier (search, image search, chatbot)
+7.3 Global AI Usage Quotas and Overage Billing
+7.4 Per-Tenant AI Usage Monitoring and Cost Attribution
+7.5 AI Model Version Rollout and Rollback
+7.6 AI Guardrail and Safety Policy Management (platform-wide restricted topics)
+7.7 AI Content Moderation Rules (chatbot, reviews, image uploads)
+7.8 AI Performance Monitoring (latency, error rate, accuracy)
+7.9 AI Training Data and Fine-Tuning Oversight (if applicable)
+7.10 AI Incident Log (hallucinations, policy violations, escalations)
+
+================================================================================
+
+8. MARKETPLACE-WIDE COURIER OVERSIGHT
+================================================================================
+8.1 Platform-Wide Courier Directory (across all tenants/regions)
+8.2 Courier Company Partnership Management (onboard courier providers)
+8.3 Courier Verification and Compliance Standards (platform-level policy)
+8.4 Courier Performance Benchmarks (platform-wide SLAs)
+8.5 Courier Payout Processing Oversight (platform disbursement rules)
+8.6 Delivery Dispute Escalation Queue (beyond store-level resolution)
+8.7 Regional Courier Coverage Map
+8.8 Courier Integration Management (third-party logistics providers)
+8.9 Platform-Wide Delivery Performance Reports
+
+================================================================================
+
+9. MARKETPLACE-WIDE AFFILIATE OVERSIGHT
+================================================================================
+9.1 Platform-Wide Affiliate Directory (across all tenants)
+9.2 Affiliate Network Partnership Management (external affiliate networks)
+9.3 Affiliate Fraud Detection Rules (platform-level, cross-tenant patterns)
+9.4 Affiliate Payout Processing Oversight
+9.5 Affiliate Program Policy Templates (default terms for tenants)
+9.6 Cross-Tenant Affiliate Blacklist (banned affiliates)
+9.7 Platform-Wide Affiliate Performance Reports
+
+================================================================================
+
+10. TRUST & SAFETY / COMPLIANCE
+================================================================================
+10.1 Content Moderation Queue (cross-tenant flagged products, reviews, chats)
+10.2 Prohibited Products / Categories List Management (platform-wide)
+10.3 Tenant Compliance Verification (business registration, licenses)
+10.4 Fraud Detection Dashboard (payment fraud, account fraud, cross-tenant)
+10.5 Sanctions / Watchlist Screening
+10.6 GDPR / CCPA / Global Privacy Compliance Tools
+10.7 Data Subject Request Management (access, deletion, portability)
+10.8 Cookie and Consent Compliance Oversight
+10.9 PCI-DSS Compliance Monitoring
+10.10 Tenant Suspension for Policy Violations
+10.11 Legal Hold Management (data preservation for disputes/litigation)
+10.12 Regulatory Reporting (region-specific requirements)
+10.13 Intellectual Property / Counterfeit Complaint Handling (DMCA-style)
+
+================================================================================
+
+11. SUPPORT ESCALATION (PLATFORM LEVEL)
+================================================================================
+11.1 Tier 2/3 Support Queue (escalated from store admins)
+11.2 Cross-Tenant Support Ticket View
+11.3 SLA Monitoring for Platform Support
+11.4 Internal Knowledge Base (platform operations)
+11.5 Tenant Communication Log (calls, emails, meetings)
+11.6 Dedicated Support for Enterprise / High-Value Tenants
+11.7 Incident Response Coordination (major outages, security incidents)
+11.8 Customer Success Health Scoring and Outreach Triggers
+
+================================================================================
+
+12. SYSTEM INFRASTRUCTURE & MONITORING
+================================================================================
+12.1 System-Wide Health Dashboard (uptime, latency, error rates)
+12.2 Server / Cloud Resource Monitoring (CPU, memory, storage)
+12.3 Database Performance Monitoring
+12.4 CDN and Global Traffic Monitoring
+12.5 Auto-Scaling Configuration
+12.6 Incident and Outage Management (status page control)
+12.7 Scheduled Maintenance Announcements
+12.8 Backup and Disaster Recovery Management (platform-wide)
+12.9 Multi-Region Deployment Management
+12.10 Queue and Background Job Monitoring (platform-wide)
+12.11 API Gateway Monitoring and Throttling
+12.12 Third-Party Service Dependency Monitoring (payment, shipping, AI providers)
+
+================================================================================
+
+13. SECURITY OPERATIONS
+================================================================================
+13.1 Platform-Wide Security Audit Log
+13.2 Vulnerability Scanning and Patch Management Oversight
+13.3 Penetration Test Tracking and Remediation
+13.4 DDoS Protection Monitoring
+13.5 WAF (Web Application Firewall) Rule Management
+13.6 Encryption Key Management
+13.7 Security Incident Response Log
+13.8 Bug Bounty Program Management
+13.9 Tenant Data Isolation Verification (multi-tenancy security)
+13.10 Security Alert Escalation Rules
+
+================================================================================
+
+14. API, INTEGRATIONS & DEVELOPER PLATFORM
+================================================================================
+14.1 Platform API Key Issuance and Management
+14.2 API Documentation Portal Management
+14.3 Webhook Infrastructure Management
+14.4 Third-Party App Marketplace Curation (approve/reject listed apps)
+14.5 App Developer Account Management
+14.6 App Review and Security Vetting Process
+14.7 Integration Partner Management (ERP, CRM, accounting, logistics)
+14.8 Rate Limiting and API Abuse Prevention
+14.9 Sandbox / Test Environment Provisioning for Developers
+
+================================================================================
+
+15. PLATFORM CONTENT & MARKETING (OF THE PLATFORM ITSELF)
+================================================================================
+15.1 Marketing Website / Landing Page Management
+15.2 Pricing Page Management
+15.3 Platform Blog and Case Studies
+15.4 Tenant Success Story Management
+15.5 Platform-Level SEO Settings
+15.6 Lead Capture and Sales Pipeline (for new tenant acquisition)
+15.7 Onboarding Email Sequence Management
+15.8 In-App Product Announcements and Changelogs
+15.9 Feature Request / Roadmap Voting Board
+
+================================================================================
+
+16. DATA GOVERNANCE & BUSINESS INTELLIGENCE
+================================================================================
+16.1 Cross-Tenant Data Warehouse Access
+16.2 Data Retention Policy Configuration (platform default and overrides)
+16.3 Data Anonymization / Aggregation Tools (for platform-level analytics)
+16.4 Master Data Management (shared category taxonomies, brand registry)
+16.5 Data Access Governance (who can query what)
+16.6 Business Intelligence Dashboard Integration (Looker, PowerBI, Tableau)
+16.7 Data Export Compliance Controls (prevent unauthorized bulk export)
+
+================================================================================
+
+17. LOCALIZATION & GLOBAL EXPANSION MANAGEMENT
+================================================================================
+17.1 Supported Countries and Regions Management
+17.2 Language Pack Management (platform UI translations)
+17.3 Regional Payment Method Enablement
+17.4 Regional Tax Rule Templates
+17.5 Regional Compliance Requirement Tracking
+17.6 Currency and Exchange Rate Source Configuration
+17.7 Localization Quality Review Tools
+
+================================================================================
+
+18. PLATFORM CHANGE MANAGEMENT
+================================================================================
+18.1 Feature Release Management (staged rollouts, canary releases)
+18.2 A/B Testing Framework (platform-wide experiments)
+18.3 Release Notes and Changelog Publishing
+18.4 Rollback Controls for Faulty Releases
+18.5 Deprecation Notices and Migration Timelines
+18.6 Environment Management (dev, staging, production)
+18.7 Configuration Version History and Audit Trail
+
+================================================================================
+
+19. FINANCIAL OPERATIONS (PLATFORM-LEVEL)
+================================================================================
+19.1 Consolidated Financial Dashboard (all tenant billing + take-rate revenue)
+19.2 Accounts Receivable Management (tenant subscriptions)
+19.3 Payout Reconciliation (couriers, affiliates, tenants — platform-wide)
+19.4 General Ledger / Accounting System Integration
+19.5 Financial Audit Trail and Reports
+19.6 Currency Risk and Multi-Currency Reconciliation
+19.7 Platform Expense Tracking (infrastructure, AI, third-party services)
+19.8 Investor / Board Reporting Exports
+
+================================================================================
+
+20. PLATFORM SETTINGS & SUPER ADMIN PREFERENCES
+================================================================================
+20.1 Global System Name and Branding
+20.2 Super Admin Notification Preferences
+20.3 Platform-Wide Default Policies (return windows, review moderation defaults)
+20.4 Legal Document Version Control (ToS, Privacy Policy history)
+20.5 Platform Timezone and Locale Defaults
+20.6 Environment Variables and Secrets Management
+20.7 License and Third-Party Software Compliance Tracking
+
+================================================================================
+
+================================================================================
+ PART II - ADMIN-SIDE FEATURES
+================================================================================
+
+================================================================================
+                    ADMIN-SIDE FEATURES - COMPLETE EDITION
+          STANDARD ECOMMERCE + WHOLESALE + AFFILIATE + AI SEARCH/CHATBOT
+================================================================================
+
+The admin panel manages everything the client side offers:
+- Standard product sales and order fulfillment
+- Wholesale (B2B) buyers, pricing, quotes and credit
+- Affiliate program
+- AI Search Engine, AI Image Search and AI Chatbot configuration
+- Content, marketing, support, reporting and system settings
+
+================================================================================
+
+1. ADMIN AUTHENTICATION & SECURITY
+================================================================================
+1.1 Admin Login (email/password)
+1.2 Two-Factor Authentication (mandatory for admins)
+1.3 Single Sign-On (Google Workspace, Microsoft)
+1.4 Password Policy Enforcement (length, complexity, expiry)
+1.5 Forgot Password / Admin Password Reset
+1.6 IP Whitelisting / Blacklisting
+1.7 Session Timeout Configuration
+1.8 Active Admin Sessions (view and force logout)
+1.9 Admin Login History Log
+1.10 Failed Login Attempt Lockout
+1.11 Impersonate Customer (view store as customer, logged)
+
+================================================================================
+
+2. STAFF, ROLES & PERMISSIONS
+================================================================================
+2.1 Staff Account Creation (invite by email)
+2.2 Role-Based Access Control (Super Admin, Manager, Editor, Support, Warehouse, Accountant)
+2.3 Custom Role Builder (per-module permissions: view/create/edit/delete)
+2.4 Assign Multiple Roles to a Staff Member
+2.5 Activate / Deactivate Staff Accounts
+2.6 Staff Activity Log (who did what, when)
+2.7 Department / Team Assignment
+2.8 Staff Performance Overview (tickets resolved, orders processed)
+2.9 Permission Templates
+2.10 Approval Workflows (e.g. refunds above a set amount need manager approval)
+
+================================================================================
+
+3. ADMIN DASHBOARD OVERVIEW
+================================================================================
+3.1 Welcome Section (personalized, last login)
+3.2 Key Metrics Cards (revenue, orders, customers, conversion rate)
+3.3 Sales Chart (daily, weekly, monthly, yearly)
+3.4 Real-Time Visitors and Active Carts
+3.5 Recent Orders Feed
+3.6 Low Stock Alerts Widget
+3.7 Pending Actions Queue (orders to ship, returns, reviews, wholesale approvals)
+3.8 Top Selling Products Widget
+3.9 Wholesale vs Retail Sales Split
+3.10 Affiliate Performance Snapshot
+3.11 AI Chatbot and Search Performance Snapshot
+3.12 Customizable Dashboard (drag-and-drop widgets)
+3.13 Date Range Comparison (vs previous period)
+3.14 System Health Indicator
+
+================================================================================
+
+4. PRODUCT MANAGEMENT
+================================================================================
+4.1 Add / Edit / Delete Product
+4.2 Product Types (simple, variable, digital, bundle, subscription)
+4.3 Rich Text Product Description Editor
+4.4 Product Image and Video Upload (drag-and-drop, reorder, alt text)
+4.5 360-View Image Upload
+4.6 Product Variants Manager (size, color, custom options)
+4.7 Variant-Level SKU, Price, Stock and Image
+4.8 Product Specifications / Attributes
+4.9 Product Badges (new, sale, bestseller, wholesale)
+4.10 Related / Cross-Sell / Up-Sell Product Assignment
+4.11 Product Status (draft, published, scheduled, archived)
+4.12 Scheduled Publishing and Unpublishing
+4.13 Bulk Edit Products (price, stock, category, status)
+4.14 Duplicate Product
+4.15 Product SEO Fields (meta title, description, URL slug)
+4.16 Product Bundles / Kits
+4.17 Product Tags and Search Keywords (synonyms for search)
+4.18 Barcode / UPC / EAN Management
+4.19 Estimated Delivery Time Settings per Product
+4.20 Product Revision History
+
+================================================================================
+
+5. CATEGORY, BRAND & ATTRIBUTE MANAGEMENT
+================================================================================
+5.1 Hierarchical Category Manager (drag-and-drop tree)
+5.2 Category Images and Banners
+5.3 Category SEO Fields
+5.4 Brand Manager (logo, description, page)
+5.5 Filter Attribute Manager (which filters appear per category)
+5.6 Global Attribute Sets (size, color, material)
+5.7 Collections (manual and automatic rule-based)
+5.8 Category Visibility (retail only, wholesale only, both)
+5.9 Category Sort Order and Merchandising Rules
+
+================================================================================
+
+6. INVENTORY MANAGEMENT
+================================================================================
+6.1 Stock Level Overview (per product and variant)
+6.2 Multi-Warehouse / Multi-Location Inventory
+6.3 Manual Stock Adjustment (with reason)
+6.4 Low Stock Threshold and Alerts
+6.5 Out-of-Stock Behavior (hide, show, backorder)
+6.6 Backorder and Pre-Order Management
+6.7 Back-in-Stock Alert Subscriber Lists
+6.8 Stock Transfer Between Warehouses
+6.9 Purchase Orders to Suppliers
+6.10 Supplier Management
+6.11 Inventory Movement History Log
+6.12 Stock Reservation (held for carts and quotes)
+6.13 Bulk Inventory Import / Export (CSV)
+6.14 Inventory Valuation Report
+
+================================================================================
+
+7. WHOLESALE PRICING & CATALOG MANAGEMENT
+================================================================================
+7.1 Wholesale Product Catalog Toggle (per product)
+7.2 Wholesale Price Setting (fixed, percentage off retail)
+7.3 Volume Pricing Tiers (price breaks at quantities)
+7.4 Tier-Based Pricing (Bronze, Silver, Gold, Platinum, Diamond)
+7.5 Customer-Specific Pricing (negotiated price lists)
+7.6 MOQ (Minimum Order Quantity) per Product
+7.7 MOV (Minimum Order Value) Settings
+7.8 Case Pack / Unit Pack Configuration
+7.9 Wholesale Tier Rules (spend thresholds, upgrade/downgrade logic)
+7.10 Hide Retail Prices from Wholesale Buyers (optional)
+7.11 Wholesale-Only Products and Categories
+7.12 Bulk Price Update (CSV)
+
+================================================================================
+
+8. ORDER MANAGEMENT
+================================================================================
+8.1 Order List (search, sort, pagination)
+8.2 Order Filtering (status, date range, value, payment, customer type)
+8.3 Order Detail View (items, customer, addresses, payments, notes)
+8.4 Update Order Status (pending, processing, shipped, delivered, cancelled)
+8.5 Bulk Order Status Update
+8.6 Create Manual / Phone Order (admin-placed)
+8.7 Edit Order (items, quantities, addresses)
+8.8 Internal Order Notes and Customer-Visible Notes
+8.9 Print Invoice / Packing Slip / Shipping Label
+8.10 Bulk Print Documents
+8.11 Add Tracking Number and Carrier
+8.12 Split Order / Partial Shipment
+8.13 Cancel Order and Restock Items
+8.14 Order Timeline (full event history)
+8.15 Fraud Risk Flagging and Order Hold
+8.16 Resend Order Confirmation / Invoice Email
+8.17 Order Export (CSV, Excel)
+8.18 Order Archive
+8.19 Gift Wrap and Order Instruction Visibility
+
+================================================================================
+
+9. WHOLESALE ORDER & QUOTE MANAGEMENT
+================================================================================
+9.1 Wholesale Order List (separate view)
+9.2 Quote Request Inbox (from Request Quote button)
+9.3 Create and Send Custom Quote
+9.4 Quote Approval / Rejection / Negotiation Thread
+9.5 Quote Expiry Settings
+9.6 Convert Quote to Order
+9.7 Bulk Order Spreadsheet Upload Review (validate and approve)
+9.8 Reorder Template Management (view customer templates)
+9.9 Net Terms Invoice Management (30/60/90 days)
+9.10 Overdue Invoice Tracking and Reminders
+9.11 Record Offline / Bank Transfer Payments
+9.12 Purchase Order (PO) Number Tracking
+
+================================================================================
+
+10. CUSTOMER MANAGEMENT
+================================================================================
+10.1 Customer List (search, sort, filter)
+10.2 Customer Profile View (details, addresses, orders, activity)
+10.3 Edit Customer Information
+10.4 Customer Segments (VIP, new, inactive, high spenders, custom rules)
+10.5 Customer Groups (retail, business, wholesale)
+10.6 Customer Notes and Tags
+10.7 Customer Lifetime Value Display
+10.8 Block / Unblock / Suspend Customer
+10.9 Account Deletion Request Processing
+10.10 Customer Login History and Devices
+10.11 Reset Customer Password / Force Logout
+10.12 Customer Export (CSV)
+10.13 Merge Duplicate Customer Accounts
+10.14 Customer Communication History (emails, chats, tickets)
+10.15 Guest Customer Records
+
+================================================================================
+
+11. WHOLESALE BUYER MANAGEMENT
+================================================================================
+11.1 Wholesale Application Queue (business license, tax ID review)
+11.2 Approve / Reject / Request More Info
+11.3 Business Document Verification
+11.4 Assign Wholesale Tier Manually or Automatically
+11.5 Credit Limit Setting and Adjustment
+11.6 Net Terms Approval (30/60/90 days)
+11.7 Credit Utilization and Outstanding Balance View
+11.8 Tax-Exempt Certificate Review and Expiry Tracking
+11.9 Assign Account Manager to Wholesale Buyer
+11.10 Wholesale Buyer Activity and Spend Reports
+11.11 Suspend Credit / Freeze Wholesale Account
+
+================================================================================
+
+12. PAYMENT MANAGEMENT
+================================================================================
+12.1 Payment Gateway Configuration (Stripe, PayPal, etc.)
+12.2 Enable / Disable Payment Methods
+12.3 Express Checkout Setup (PayPal, Apple Pay, Google Pay)
+12.4 Payment Method Rules (by country, customer type, order value)
+12.5 Transaction List and Details
+12.6 Manual Payment Capture / Void
+12.7 Failed Payment Log and Retry
+12.8 Payment Reconciliation
+12.9 Bank Transfer / Cash on Delivery Settings
+12.10 Payment Fees and Surcharges
+12.11 Chargeback / Dispute Management
+12.12 Payout Reports from Gateways
+
+================================================================================
+
+13. SHIPPING & DELIVERY MANAGEMENT
+================================================================================
+13.1 Shipping Zones (countries, regions)
+13.2 Shipping Methods and Rates (flat, weight, price, table rate)
+13.3 Free Shipping Rules (threshold, coupon, product-based)
+13.4 Carrier Integrations (live rates, label printing)
+13.5 Shipping Label Generation
+13.6 Delivery Time Estimates Configuration
+13.7 Local Pickup Setup
+13.8 Wholesale Freight / Pallet Shipping Rules
+13.9 Real-Time Tracking Integration
+13.10 Shipping Restrictions (per product or country)
+13.11 Packaging and Box Size Settings
+13.12 Shipping Reports
+
+================================================================================
+
+14. TAX MANAGEMENT
+================================================================================
+14.1 Tax Rates by Country / State / Region
+14.2 Tax Classes (standard, reduced, zero)
+14.3 Prices Inclusive / Exclusive of Tax Setting
+14.4 Tax-Exempt Customer Handling
+14.5 VAT Number Validation
+14.6 Automatic Tax Calculation Integration
+14.7 Tax Reports
+
+================================================================================
+
+15. RETURNS & REFUNDS MANAGEMENT
+================================================================================
+15.1 Return Request Queue
+15.2 Approve / Reject Return with Reason
+15.3 View Customer Return Photos and Reasons
+15.4 Generate Return Shipping Label
+15.5 Mark Return as Received / Inspected
+15.6 Issue Refund (full, partial, store credit)
+15.7 Restock Returned Items Option
+15.8 Return Policy and Window Configuration
+15.9 Return Reason List Management
+15.10 Return Status Updates (auto-notify customer)
+15.11 Return and Refund Reports
+
+================================================================================
+
+16. COUPONS, PROMOTIONS & DISCOUNTS
+================================================================================
+16.1 Coupon Code Creation (percentage, fixed, free shipping)
+16.2 Usage Limits (total, per customer)
+16.3 Validity Dates and Scheduling
+16.4 Conditions (min spend, products, categories, customer groups)
+16.5 Bulk Coupon Code Generation
+16.6 Automatic Discounts (cart rules, no code)
+16.7 Buy X Get Y Promotions
+16.8 Flash Sales with Countdown Timers
+16.9 Wholesale-Only and Retail-Only Promotions
+16.10 Coupon Usage and Performance Reports
+16.11 Stackable / Non-Stackable Discount Rules
+16.12 Free Gift with Purchase
+
+================================================================================
+
+17. LOYALTY PROGRAM MANAGEMENT
+================================================================================
+17.1 Points Earning Rules (purchases, reviews, referrals, signup)
+17.2 Points Redemption Rules and Value
+17.3 Points Expiration Settings
+17.4 Loyalty Tier Configuration (Silver, Gold, Platinum) and Benefits
+17.5 Rewards Catalog Management
+17.6 Birthday Reward Configuration
+17.7 Referral Program Rules and Rewards
+17.8 Achievement Badge Management
+17.9 Manual Points Adjustment (with reason)
+17.10 Customer Points History View
+17.11 Loyalty Program Reports
+
+================================================================================
+
+18. GIFT CARDS & STORE CREDIT MANAGEMENT
+================================================================================
+18.1 Gift Card Product Setup (denominations, custom amounts)
+18.2 Gift Card List and Balances
+18.3 Issue Gift Card Manually
+18.4 Disable / Void Gift Card
+18.5 Gift Card Design Templates
+18.6 Store Credit Issuance and Adjustment
+18.7 Store Credit Transaction Log
+18.8 Gift Card and Store Credit Reports
+
+================================================================================
+
+19. REVIEWS & RATINGS MODERATION
+================================================================================
+19.1 Review Moderation Queue (approve, reject, delete)
+19.2 Auto-Moderation Rules (profanity, spam filters)
+19.3 View Review Photos and Videos
+19.4 Reply to Reviews as Store
+19.5 Flagged / Reported Review Handling
+19.6 Verified Purchase Verification Logic
+19.7 Review Request Email Configuration (timing, template)
+19.8 Bulk Review Actions
+19.9 Review Analytics (average rating, sentiment)
+19.10 Feature / Pin Review
+
+================================================================================
+
+20. AFFILIATE PROGRAM MANAGEMENT
+================================================================================
+20.1 Affiliate Application Queue (approve / reject)
+20.2 Affiliate List and Profiles
+20.3 Commission Rate Setting (global, per product, per category, per affiliate)
+20.4 Commission Tiers (performance-based)
+20.5 Cookie Duration and Attribution Rules
+20.6 Commission Approval (pending, approved, rejected)
+20.7 Payout Management (schedule, methods, minimum threshold)
+20.8 Process and Record Payouts
+20.9 Marketing Materials Library Management (banners, images, sample posts)
+20.10 Affiliate Link and Coupon Tracking
+20.11 Fraud Detection (self-referrals, click fraud)
+20.12 Affiliate Performance Reports (clicks, conversions, revenue)
+20.13 Suspend / Terminate Affiliate
+20.14 Affiliate Terms and Conditions Management
+
+================================================================================
+
+21. AI SEARCH ENGINE MANAGEMENT
+================================================================================
+21.1 Search Index Management (rebuild, sync status)
+21.2 Synonym Dictionary Manager ("sofa" = "couch")
+21.3 Typo Tolerance Settings
+21.4 Search Result Ranking Rules (boost, bury, pin products)
+21.5 Search Relevance Tuning
+21.6 Natural Language / Semantic Search Configuration
+21.7 Voice Search Enable / Disable
+21.8 Autocomplete and Suggestion Management
+21.9 Search Redirects (e.g. "returns" goes to policy page)
+21.10 Stop Words and Blocked Terms
+21.11 Search Analytics (top queries, zero-result queries, click-through)
+21.12 Zero-Result Query Alerts and Fix Suggestions
+21.13 Search A/B Testing
+21.14 Personalization Settings (browsing and purchase history weight)
+
+================================================================================
+
+22. AI IMAGE SEARCH MANAGEMENT
+================================================================================
+22.1 Image Search Enable / Disable
+22.2 Product Image Indexing Status (visual embeddings)
+22.3 Re-Index Product Images (single, bulk)
+22.4 Similarity Threshold Settings
+22.5 Color, Pattern and Style Recognition Settings
+22.6 Object Detection Tuning
+22.7 Brand Logo Recognition Library Management
+22.8 Upload Limits (file size, format, images per search)
+22.9 Image Search Analytics (volume, match rate, no-match queries)
+22.10 Unmatched Image Review (find catalog gaps)
+22.11 Image Search Content Moderation (block unsafe uploads)
+22.12 Uploaded Image Retention Settings
+
+================================================================================
+
+23. AI CHATBOT MANAGEMENT
+================================================================================
+23.1 Chatbot Enable / Disable and Schedule
+23.2 Widget Appearance (position, color, logo, greeting)
+23.3 Bot Name, Avatar and Tone of Voice Settings
+23.4 Welcome Message and Quick Reply Buttons
+23.5 Proactive Chat Trigger Rules (time on page, cart value, exit intent)
+23.6 Knowledge Base Connection (FAQs, policies, articles)
+23.7 Custom Q&A and Response Overrides
+23.8 Chatbot Command Configuration (cart, wishlist, order, comparison actions)
+23.9 Action Permissions (what the bot can do: add to cart, cancel order, apply coupon)
+23.10 Order Action Rules (cancel/return allowed periods)
+23.11 Human Handoff Rules (triggers, business hours, queue routing)
+23.12 Conversation Logs and Transcripts
+23.13 Conversation Review and Flagging
+23.14 Unanswered / Failed Intent Report
+23.15 Intent Training and Improvement Tools
+23.16 Multilingual Chatbot Settings
+23.17 Guardrails and Restricted Topics
+23.18 Chatbot Analytics (conversations, resolution rate, conversions, revenue attributed)
+23.19 Customer Satisfaction Ratings for Chats
+23.20 Chat History Retention Settings
+
+================================================================================
+
+24. CUSTOMER SUPPORT MANAGEMENT
+================================================================================
+24.1 Unified Support Inbox (tickets, live chat, email, social)
+24.2 Ticket List, Filtering and Assignment
+24.3 Ticket Status and Priority Management
+24.4 Canned Responses / Reply Templates
+24.5 Internal Ticket Notes
+24.6 SLA Settings and Breach Alerts
+24.7 Live Chat Agent Console (multiple concurrent chats)
+24.8 Agent Availability and Status
+24.9 Wholesale Support Queue (dedicated B2B routing)
+24.10 FAQ Manager (categories, ordering, search)
+24.11 Knowledge Base / Help Article Manager
+24.12 Contact Form Submissions
+24.13 WhatsApp / Social DM Integration
+24.14 Customer Satisfaction Surveys (CSAT)
+24.15 Support Reports (response time, resolution time, volume)
+
+================================================================================
+
+25. CONTENT MANAGEMENT (BLOG, ARTICLES & PAGES)
+================================================================================
+25.1 Blog Post Editor (rich text, media, embeds)
+25.2 Article Categories and Tags
+25.3 Buying Guides and Comparison Article Templates
+25.4 Link Products Inside Articles
+25.5 Author Management
+25.6 Draft, Schedule and Publish Workflow
+25.7 Article SEO Fields
+25.8 AI-Assisted Writing and Summary Generation
+25.9 Article Indexing for Chatbot and Search
+25.10 Static Pages (About, Terms, Privacy, Return Policy)
+25.11 Page Version History
+25.12 Comment Moderation (if comments enabled)
+25.13 Article Performance Analytics (views, reads, product clicks)
+
+================================================================================
+
+26. BANNERS, HOMEPAGE & MERCHANDISING
+================================================================================
+26.1 Homepage Layout Builder (drag-and-drop sections)
+26.2 Banner and Slider Manager
+26.3 Banner Scheduling and Targeting (customer group, location)
+26.4 Featured Product Sections
+26.5 Announcement Bar Management
+26.6 Popup and Modal Manager (newsletter, promotions)
+26.7 Navigation Menu Manager (header, footer, mega menu)
+26.8 Product Badge Rules (auto "New" for 14 days, etc.)
+26.9 Personalized Recommendation Rules
+26.10 Wholesale Landing Page Manager
+
+================================================================================
+
+27. NOTIFICATIONS & COMMUNICATION MANAGEMENT
+================================================================================
+27.1 Email Template Editor (order, account, shipping, marketing)
+27.2 SMS Template Editor
+27.3 Push Notification Composer and Scheduler
+27.4 In-App Notification Manager
+27.5 Notification Triggers and Automation Rules
+27.6 Email / SMS Provider Configuration
+27.7 Newsletter Campaign Builder
+27.8 Audience Targeting by Segment
+27.9 Campaign Scheduling and A/B Testing
+27.10 Subscriber List Management (opt-in, unsubscribes)
+27.11 Price Drop and Back-in-Stock Alert Triggers
+27.12 Communication Delivery Logs (sent, opened, clicked, bounced)
+27.13 Admin Alerts (new order, low stock, new ticket)
+
+================================================================================
+
+28. CART ABANDONMENT RECOVERY MANAGEMENT
+================================================================================
+28.1 Abandoned Cart List (customer, items, value)
+28.2 Abandonment Time Window Settings
+28.3 Email Reminder Sequence Builder (timing, content)
+28.4 SMS Reminder Configuration
+28.5 Recovery Discount Code Automation
+28.6 Cart Recovery Link Tracking
+28.7 Manual Reminder Sending
+28.8 Recovery Rate and Recovered Revenue Reports
+
+================================================================================
+
+29. SUBSCRIPTION MANAGEMENT (if applicable)
+================================================================================
+29.1 Subscription Product Setup (frequency, discount)
+29.2 Active Subscriptions List
+29.3 Subscription Detail and Billing History
+29.4 Pause / Cancel / Modify on Behalf of Customer
+29.5 Failed Renewal Payment Handling and Retry Rules
+29.6 Upcoming Renewals Forecast
+29.7 Subscription Churn and Revenue Reports
+
+================================================================================
+
+30. DIGITAL PRODUCTS MANAGEMENT (if applicable)
+================================================================================
+30.1 Digital File Upload and Storage
+30.2 Download Limits and Link Expiry Settings
+30.3 License Key Generation and Pool Management
+30.4 Watermarked Preview Configuration
+30.5 Download Logs
+30.6 Revoke or Reissue Download Access
+
+================================================================================
+
+31. REPORTS & ANALYTICS
+================================================================================
+31.1 Sales Reports (by day, product, category, channel)
+31.2 Revenue and Profit Margin Reports
+31.3 Retail vs Wholesale Performance Reports
+31.4 Customer Reports (new, returning, lifetime value, cohorts)
+31.5 Product Performance Reports (views, conversion, returns)
+31.6 Inventory Reports (stock, turnover, aging)
+31.7 Conversion Funnel Analysis
+31.8 Traffic Source and Campaign Attribution
+31.9 Coupon and Promotion Reports
+31.10 Affiliate Reports
+31.11 Loyalty Program Reports
+31.12 AI Feature Reports (search, image search, chatbot)
+31.13 Wholesale Credit and Receivables Aging Report
+31.14 Custom Report Builder
+31.15 Scheduled Report Emails
+31.16 Export Reports (CSV, Excel, PDF)
+31.17 Forecasting and Demand Prediction
+
+================================================================================
+
+32. SEO & MARKETING TOOLS
+================================================================================
+32.1 Global SEO Settings (title templates, meta defaults)
+32.2 XML Sitemap Generation
+32.3 Robots.txt Editor
+32.4 URL Redirect Manager (301/302)
+32.5 Structured Data / Schema Markup Settings
+32.6 Canonical URL Management
+32.7 Open Graph and Social Sharing Settings
+32.8 Google Analytics / Tag Manager / Pixel Integration
+32.9 Product Feed Management (Google Shopping, Facebook)
+32.10 Marketplace Sync (Amazon, eBay, etc.)
+32.11 SEO Audit and Broken Link Checker
+
+================================================================================
+
+33. LOCALIZATION MANAGEMENT
+================================================================================
+33.1 Language Manager (add, enable, translate)
+33.2 Translation Editor for Store Content
+33.3 Automatic Translation Support
+33.4 Currency Manager (enable currencies, rounding rules)
+33.5 Exchange Rate Settings (automatic or manual)
+33.6 Time Zone Defaults
+33.7 Country and Region Availability Settings
+33.8 Date, Number and Address Format Settings
+
+================================================================================
+
+34. STORE SETTINGS
+================================================================================
+34.1 Store Profile (name, logo, address, contact details)
+34.2 Business Hours
+34.3 Checkout Settings (guest checkout, required fields, one-page vs multi-step)
+34.4 Account Registration Settings (required fields, account types)
+34.5 Order Number Format
+34.6 Cart Settings (persistence duration, gift wrap price)
+34.7 Invoice Template and Numbering
+34.8 Maintenance / Coming Soon Mode
+34.9 Legal Pages and Cookie Consent Settings
+34.10 Accessibility Default Settings
+34.11 Social Login Provider Configuration (Google, Facebook, Apple)
+
+================================================================================
+
+35. THEME & APPEARANCE
+================================================================================
+35.1 Theme Selection and Customization
+35.2 Color, Font and Logo Settings
+35.3 Custom CSS / Header and Footer Code Injection
+35.4 Mobile Layout Settings
+35.5 Product Page Layout Options
+35.6 Accessibility Compliance Checker (contrast, alt text)
+35.7 Preview Changes Before Publishing
+
+================================================================================
+
+36. INTEGRATIONS & API
+================================================================================
+36.1 API Key Management
+36.2 Webhook Configuration
+36.3 ERP / Accounting Integration (QuickBooks, Xero)
+36.4 CRM Integration
+36.5 Warehouse / Fulfillment Integration
+36.6 Email and SMS Service Integrations
+36.7 AI Provider Configuration (model, API keys, usage limits)
+36.8 AI Usage and Cost Monitoring
+36.9 Third-Party App Marketplace
+36.10 Integration Health and Error Logs
+
+================================================================================
+
+37. DATA IMPORT / EXPORT
+================================================================================
+37.1 Product Import (CSV, Excel)
+37.2 Customer Import
+37.3 Order Import / Migration
+37.4 Import Validation and Error Report
+37.5 Scheduled Exports
+37.6 Bulk Image Upload and Matching
+37.7 Import History and Rollback
+
+================================================================================
+
+38. SECURITY, COMPLIANCE & AUDIT
+================================================================================
+38.1 Full Audit Log (all admin actions, filterable)
+38.2 GDPR / Privacy Tools (data export, deletion requests)
+38.3 Cookie Consent Management
+38.4 Fraud Detection Rules and Blocklists
+38.5 CAPTCHA and Bot Protection Settings
+38.6 Rate Limiting Configuration
+38.7 PCI Compliance Settings and Reminders
+38.8 Data Retention Policies
+38.9 Security Alerts (suspicious logins, permission changes)
+38.10 SSL and Security Header Status
+
+================================================================================
+
+39. SYSTEM MAINTENANCE & MONITORING
+================================================================================
+39.1 Automated Backups (schedule, restore)
+39.2 System Health and Performance Monitor
+39.3 Error and Exception Logs
+39.4 Cache Management
+39.5 Scheduled Jobs / Cron Monitor
+39.6 Queue Status (emails, imports, AI indexing)
+39.7 Storage and Bandwidth Usage
+39.8 Software Update Management
+39.9 Staging / Test Environment Support
+39.10 System Notifications and Downtime Announcements
+
+================================================================================
+
+================================================================================
+ PART III - VENDOR / SHOP OWNER (MANUFACTURER) FEATURES
+================================================================================
+
+================================================================================
+                VENDOR / SHOP OWNER (MANUFACTURER) FEATURES - COMPLETE EDITION
+              MULTI-VENDOR MARKETPLACE MODEL - WHOLESALE + AFFILIATE + AI
+================================================================================
+
+This is a MULTI-VENDOR MARKETPLACE. Vendors (shop owners / manufacturers) are
+independent sellers who own their catalog and storefront but do NOT manage
+their own delivery: Super Admin routes every order to an available courier,
+and the courier sets their own delivery fee. Vendors focus on product,
+storefront, pricing, stock and fulfillment readiness only.
+
+Role position in the platform:
+- Client        -> browses/buys across ALL vendor storefronts in one cart
+- Vendor        -> owns catalog, storefront, pricing, wholesale terms, stock
+- Super Admin   -> owns the marketplace, routes every order to a courier
+- Courier       -> receives routed orders, sets own delivery fee, delivers
+- Affiliate     -> promotes vendor products/storefronts for commission
+
+================================================================================
+
+1. VENDOR AUTHENTICATION & ACCOUNT
+================================================================================
+1.1 Vendor Application / Signup (business details, license upload)
+1.2 Application Review Status Tracking (pending, approved, rejected)
+1.3 Email / Password Login
+1.4 Two-Factor Authentication (2FA)
+1.5 Forgot Password / Reset
+1.6 Session Management (view active devices)
+1.7 Login History Log
+1.8 Vendor Type Selection (Manufacturer / Retailer / Grocery Supplier / Wholesaler-Only)
+1.9 Multi-Staff Vendor Accounts (owner invites staff with roles)
+1.10 Account Suspension / Reinstatement Notices
+1.11 Account Closure Request
+
+================================================================================
+
+2. VENDOR PROFILE & VERIFICATION
+================================================================================
+2.1 Business Profile (name, logo, description, category)
+2.2 Business Registration / License Upload
+2.3 Tax ID / VAT Number
+2.4 Contact Information (support email, phone)
+2.5 Bank / Payout Account Details
+2.6 Identity Verification (owner ID document)
+2.7 Verified Badge Status Display
+2.8 Business Address and Pickup Location(s)
+2.9 Operating Hours (when orders can be accepted/prepared)
+2.10 Profile Completion Percentage
+2.11 Re-Verification Reminders (license/document expiry)
+
+================================================================================
+
+3. VENDOR DASHBOARD OVERVIEW
+================================================================================
+3.1 Welcome Section (personalized, last login)
+3.2 Key Metrics Cards (revenue, orders, conversion, avg order value)
+3.3 Sales Chart (daily, weekly, monthly)
+3.4 Pending Orders Needing Action
+3.5 Low Stock Alerts Widget
+3.6 New Reviews Widget
+3.7 Wholesale Quote Requests Widget
+3.8 Payout Summary Widget (next payout date, amount)
+3.9 Storefront Performance Snapshot (visits, click-through)
+3.10 Marketplace Announcements from Super Admin
+3.11 Compliance / Policy Alerts (listing violations, document expiry)
+
+================================================================================
+
+4. STOREFRONT MANAGEMENT
+================================================================================
+4.1 Storefront Page Builder (banner, logo, about section)
+4.2 Storefront URL / Slug Customization
+4.3 Storefront Theme / Color Customization (within marketplace design limits)
+4.4 Storefront Categories and Navigation (vendor's own product grouping)
+4.5 Featured Products Section on Storefront
+4.6 Storefront Announcements / Promotions Banner
+4.7 Storefront SEO Fields (meta title, description)
+4.8 Storefront Reviews and Rating Display
+4.9 Storefront Follow / Subscribe Button (customers follow vendor for updates)
+4.10 Storefront Preview Before Publishing
+4.11 Storefront Visibility Toggle (active, temporarily closed, vacation mode)
+
+================================================================================
+
+5. CATALOG & PRODUCT MANAGEMENT
+================================================================================
+5.1 Add / Edit / Delete Product
+5.2 Bulk Product Upload (CSV / Excel template)
+5.3 Bulk Image Upload and Matching
+5.4 Product Image and Video Upload (drag-and-drop, reorder, alt text)
+5.5 Product Variants Manager (size, color, weight, pack size)
+5.6 Product Categorization (mapped to marketplace-wide category tree)
+5.7 Product Descriptions and Specifications
+5.8 Grocery-Specific Fields (perishable flag, shelf life, storage type: chilled/frozen/dry)
+5.9 Product Status (draft, pending approval, published, out of stock)
+5.10 Marketplace Product Approval Workflow (Super Admin review before going live)
+5.11 Duplicate Product
+5.12 Product SEO Fields (title, description, slug)
+5.13 Product Tags / Search Keywords
+5.14 Barcode / SKU Management
+5.15 Product Revision History
+5.16 Bundle / Combo Product Creation
+
+================================================================================
+
+6. PRICING & PROMOTIONS
+================================================================================
+6.1 Retail Price Setting
+6.2 Wholesale Price Setting (volume tiers, MOQ)
+6.3 Cost Price Tracking (for margin visibility, not shown to buyers)
+6.4 Sale / Discount Price Scheduling
+6.5 Vendor-Specific Coupon Codes (within marketplace rules)
+6.6 Bundle / Combo Pricing
+6.7 Bulk Price Update (CSV)
+6.8 Price Change History Log
+6.9 Currency Display (per marketplace settings)
+6.10 Marketplace Commission/Fee Visibility (what vendor nets after platform take-rate)
+
+================================================================================
+
+7. INVENTORY MANAGEMENT
+================================================================================
+7.1 Stock Level Overview (per product and variant)
+7.2 Manual Stock Adjustment (with reason)
+7.3 Low Stock Threshold and Alerts
+7.4 Out-of-Stock Behavior (hide, show, backorder)
+7.5 Backorder / Pre-Order Toggle per Product
+7.6 Perishable Stock Expiry Tracking (grocery items)
+7.7 Multi-Location Inventory (if vendor has multiple pickup points)
+7.8 Bulk Inventory Import / Export (CSV)
+7.9 Inventory Movement History Log
+7.10 Daily Stock Refresh Reminder (for fresh produce vendors)
+7.11 Advance-Order Capacity Planning (see Section 12)
+
+================================================================================
+
+8. ORDER MANAGEMENT (VENDOR SIDE)
+================================================================================
+8.1 Incoming Order Notifications (order placed, already routed to a courier
+    by Super Admin — vendor does not choose the courier)
+8.2 Order List (search, sort, filter, status)
+8.3 Order Detail View (items, customer, delivery slot, courier assigned)
+8.4 Accept / Confirm Order (readiness to prepare)
+8.5 Reject Order (with reason — out of stock, cannot fulfill in time)
+8.6 Mark Order as "Preparing" / "Packed" / "Ready for Pickup"
+8.7 Assigned Courier Info Display (name, ETA to pickup — read-only)
+8.8 Handover to Courier Confirmation (scan/sign at pickup)
+8.9 Partial Order Fulfillment (mark unavailable items, trigger substitution
+    or refund per customer preference)
+8.10 Order Notes and Special Instructions from Customer
+8.11 Print Packing Slip
+8.12 Order Cancellation (with reason, before handover)
+8.13 Order History and Export
+8.14 Gift Order Indicator (order is being sent to someone else — see Section 13)
+8.15 Advance/Scheduled Order Indicator (future delivery date — see Section 12)
+8.16 Subscription/Priority Order Indicator (flagged for faster prep — see Section 14)
+
+================================================================================
+
+9. WHOLESALE (B2B) MANAGEMENT
+================================================================================
+9.1 Wholesale Catalog Toggle (per product)
+9.2 Volume Pricing Tiers
+9.3 MOQ (Minimum Order Quantity) Settings
+9.4 Wholesale Buyer Quote Request Inbox
+9.5 Send Custom Quote to Buyer
+9.6 Wholesale Order List (separate view from retail)
+9.7 Net Terms Visibility (if approved by Super Admin/platform)
+9.8 Wholesale Order Fulfillment Workflow (same routing model as retail)
+9.9 Wholesale Invoice Generation
+
+================================================================================
+
+10. REVIEWS & RATINGS (VENDOR SIDE)
+================================================================================
+10.1 View Product Reviews
+10.2 Reply to Customer Reviews
+10.3 Flag Inappropriate Review (escalate to Super Admin moderation)
+10.4 Vendor Rating Overview (average rating, trend)
+10.5 Review-Driven Product Improvement Insights
+
+================================================================================
+
+11. AI FEATURES (VENDOR SIDE)
+================================================================================
+11.1 AI-Assisted Product Description Writer
+11.2 AI Image Tagging (auto-fill color/style/category from photo)
+11.3 AI-Suggested Pricing (based on marketplace demand data)
+11.4 AI Search Visibility Report (how often product appears in AI search/chatbot results)
+11.5 AI Chatbot FAQ Contribution (vendor-specific Q&A for the marketplace chatbot)
+11.6 AI Restock Suggestions (based on sales velocity and advance-order demand)
+
+================================================================================
+
+12. ADVANCE / SCHEDULED ORDERING SUPPORT (GROCERY PRE-BOOKING)
+================================================================================
+12.1 Enable Advance Ordering per Product (customer picks a future delivery date)
+12.2 Set Maximum Advance-Booking Window (e.g. up to 14 days ahead)
+12.3 Daily/Weekly Capacity Limits (cap how many advance orders per delivery date)
+12.4 Advance Order Calendar View (orders grouped by future delivery date)
+12.5 Cutoff Time Settings (last time to place an order for a given date)
+12.6 Advance Order Stock Reservation (hold stock against future dated orders)
+12.7 Notify Vendor of Upcoming Advance Orders (day-before prep reminder)
+12.8 Bulk Confirm/Prepare Advance Orders for a Given Date
+12.9 Seasonal / Holiday Pre-Order Campaigns (e.g. festive grocery boxes)
+12.10 Cancel/Modify Advance Order Before Cutoff (vendor-side visibility)
+
+================================================================================
+
+13. GIFTING / ORDER-ON-BEHALF SUPPORT
+================================================================================
+13.1 Gift Order Flag on Order Detail (recipient differs from purchaser)
+13.2 Recipient Delivery Address and Contact Display
+13.3 Gift Message Display (if customer added one, for packing reference)
+13.4 Gift Packaging Option Fulfillment (if vendor offers gift wrap)
+13.5 Anonymous Gift Handling (purchaser identity hidden from recipient per customer setting)
+13.6 Gift Order Prioritization Rules (if tied to occasion date, e.g. birthday)
+
+================================================================================
+
+14. PRIORITY DELIVERY / SUBSCRIBER ORDER HANDLING
+================================================================================
+14.1 Priority Order Flag on Order Detail (customer has priority delivery subscription)
+14.2 Priority Order Queue Sorting (prepare these first)
+14.3 SLA Countdown for Priority Orders (prep-time target display)
+14.4 Priority Order Fulfillment Compliance Report (met/missed SLA)
+14.5 Priority Customer Recognition (repeat priority customers flagged for consistent quality)
+
+================================================================================
+
+15. FINANCIALS & PAYOUTS
+================================================================================
+15.1 Earnings Dashboard (gross sales, commission deducted, net payout)
+15.2 Marketplace Commission / Fee Breakdown per Order
+15.3 Payout Schedule and History
+15.4 Payout Method Management (bank, mobile money)
+15.5 Invoice / Statement Download (PDF)
+15.6 Tax Document Access
+15.7 Refund and Chargeback Impact on Payout
+15.8 Wholesale vs Retail Revenue Split Report
+
+================================================================================
+
+16. RETURNS & REFUNDS (VENDOR SIDE)
+================================================================================
+16.1 Return Request Notifications (item-level, from customer)
+16.2 Approve / Reject Return (within marketplace policy rules)
+16.3 View Return Reason and Customer Photos
+16.4 Confirm Item Received Back (if applicable) / Restock
+16.5 Refund Trigger (processed by platform, vendor payout adjusted)
+16.6 Return History Log
+
+================================================================================
+
+17. NOTIFICATIONS CENTER
+================================================================================
+17.1 New Order Notification
+17.2 Advance Order Reminder Notification (day before scheduled date)
+17.3 Low Stock / Out-of-Stock Alerts
+17.4 New Review Notification
+17.5 Wholesale Quote Request Notification
+17.6 Payout Processed Notification
+17.7 Policy / Compliance Alerts from Super Admin
+17.8 Marketplace Announcements
+17.9 Read/Unread Status and Notification Preferences (push, email, SMS)
+
+================================================================================
+
+18. VENDOR SUPPORT
+================================================================================
+18.1 AI Chatbot / Live Chat Support (vendor help desk)
+18.2 FAQ Section for Vendors
+18.3 Support Ticket Creation and Tracking
+18.4 Knowledge Base (listing guidelines, fulfillment SOPs, grocery handling rules)
+18.5 Dedicated Account Manager Contact (for high-volume vendors)
+18.6 Policy and Terms of Service Access
+18.7 Onboarding Walkthrough and Training Videos
+
+================================================================================
+
+19. COMPLIANCE & MARKETPLACE POLICY
+================================================================================
+19.1 Listing Policy Guidelines Access (prohibited items, category rules)
+19.2 Food Safety / Grocery Handling Compliance Requirements
+19.3 Policy Violation Notices and Appeal Process
+19.4 Document Expiry Alerts (license, food handling certificate)
+19.5 Marketplace Terms Acceptance Log
+19.6 Performance Standards Display (order accuracy, cancellation rate, rating
+    thresholds the vendor must maintain to stay listed)
+
+================================================================================
+
+20. MOBILE-SPECIFIC FEATURES
+================================================================================
+20.1 Bottom Navigation Bar
+20.2 Push Notifications for New/Advance Orders
+20.3 Pull to Refresh (orders, dashboard)
+20.4 Barcode Scanner (stock intake, order handover)
+20.5 Camera Integration (product photos, packed-order proof)
+20.6 Quick Actions Widget (accept order, mark ready, check stock)
+
+================================================================================
+
+================================================================================
+ PART IV - CLIENT-SIDE FEATURES
+================================================================================
+
+================================================================================
+                    CLIENT-SIDE FEATURES - COMPLETE EDITION
+          STANDARD ECOMMERCE + WHOLESALE + AFFILIATE + AI SEARCH/CHATBOT
+================================================================================
+
+The platform  includes:
+- Standard product purchases
+- Wholesale buying (B2B bulk purchases)
+- Affiliate program
+- AI Search Engine
+- AI Chatbot (add to cart, wishlist, find products, image search, articles)
+
+================================================================================
+
+1. USER AUTHENTICATION & ACCOUNT
+================================================================================
+1.1 User Registration (email/password)
+1.2 Social Media Login (Google, Facebook, Apple)
+1.3 Password Reset / Forgot Password
+1.4 Remember Me functionality
+1.5 Two-Factor Authentication (2FA)
+1.6 Account Deletion Request
+1.7 Session Management (view active devices)
+1.8 Login History Log
+1.9 Account Type Selection (Individual / Business / Wholesale Buyer)
+
+================================================================================
+
+2. USER PROFILE MANAGEMENT
+================================================================================
+2.1 Profile Information (name, email, phone)
+2.2 Avatar Upload (drag-and-drop, cropping tool)
+2.3 Address Book (multiple addresses, default shipping/billing)
+2.4 Saved Payment Methods (cards with expiration alerts)
+2.5 Change Password
+2.6 Communication Preferences (email/SMS toggles)
+2.7 Language Preference
+2.8 Currency Preference
+2.9 Time Zone Setting
+2.10 Accessibility Settings (font size, high contrast, motion reduction)
+2.11 Profile Completion Percentage
+2.12 Business Profile (for wholesale buyers - tax ID, business license)
+
+================================================================================
+
+3. PRODUCT BROWSING & DISCOVERY
+================================================================================
+3.1 Product Listing Pages (grid/list view toggle)
+3.2 Product Search (autocomplete, suggestions)
+3.3 AI Natural Language Search (semantic search, understands intent)
+3.4 Voice Search (speak to search for products)
+3.5 Advanced Filters (price, category, brand, rating, product type)
+3.6 Category Navigation (hierarchical)
+3.7 Product Detail Page (images, description, specs)
+3.8 Product Image Gallery (zoom, lightbox, 360-view)
+3.9 Product Variant Selector (size, color, options)
+3.10 Related Products Section
+3.11 Recently Viewed Products
+3.12 Product Comparison (select 2-4 products)
+3.13 Quick View Modal
+3.14 Product Highlights/Badges (new, sale, bestseller, wholesale)
+3.15 Stock Status Indicator
+3.16 Estimated Delivery Date Display
+3.17 Bulk Quantity Selector (for wholesale purchases)
+
+================================================================================
+
+4. AI IMAGE SEARCH
+================================================================================
+4.1 Upload Image to Search (camera or gallery)
+4.2 Drag-and-Drop Image Search
+4.3 Paste Image URL to Search
+4.4 Take Photo with Camera (mobile)
+4.5 Visual Similarity Matching (find identical or similar products)
+4.6 Color-Based Search (extract dominant color from image)
+4.7 Style/Pattern Recognition (stripes, floral, geometric)
+4.8 Object Detection (identify products in complex images)
+4.9 Brand Logo Recognition (find brand-specific products)
+4.10 Multiple Image Search (search by 1+ images at once)
+
+================================================================================
+
+5. AI CHATBOT
+================================================================================
+5.1 Floating Chat Widget (customizable position, color)
+5.2 Proactive Chat Trigger (based on user behavior)
+5.3 Natural Language Processing (understand user intent)
+5.4 Conversational Search Interface (chat-style)
+5.5 Typo Tolerance ("iphon" finds "iPhone")
+5.6 Synonym Detection ("sofa" finds "couch")
+5.7 Contextual Understanding (remembers previous queries in session)
+5.8 Personalized Results (based on browsing and purchase history)
+5.9 Human Handoff (escalate to live agent when needed)
+5.10 Chat History (saved to user account)
+
+================================================================================
+
+6. ADD TO CART VIA CHATBOT
+================================================================================
+6.1 "Add [product] to my cart" Command
+6.2 "Add 2 of [product] to cart" (quantity support)
+6.3 "Add [product] in [size/color]" (variant support)
+6.4 Cart Summary Display in Chat ("Your cart has X items totaling $Y")
+6.5 "Show me my cart" Command
+6.6 "Remove [product] from cart" Command
+6.7 "Update quantity of [product] to X" Command
+6.8 "Clear my cart" Command (with confirmation)
+6.9 "Apply coupon code [CODE]" Command
+6.10 Cart Confirmation Message ("Added! View cart or keep shopping")
+
+================================================================================
+
+7. WISHLIST MANAGEMENT VIA CHATBOT
+================================================================================
+7.1 "Add [product] to my wishlist" Command
+7.2 "Show me my wishlist" Command
+7.3 "Remove [product] from wishlist" Command
+7.4 "Move [product] from wishlist to cart" Command
+7.5 "Add all wishlist items to cart" Command
+7.6 "Notify me when [product] is on sale" Command
+7.7 Wishlist Count Display ("You have X items in your wishlist")
+7.8 "Share my wishlist" Command (generates link)
+7.9 "Create a new wishlist called [name]" Command
+7.10 "Add [product] to [wishlist name]" Command
+
+================================================================================
+
+8. PRODUCT DISCOVERY VIA CHATBOT
+================================================================================
+8.1 "Find [product]" Search
+8.2 "Show me [category]" (e.g., "Show me headphones")
+8.3 "Show me products under $[price]" (price filter)
+8.4 "Show me products with free shipping" (shipping filter)
+8.5 "What's on sale?" (sale items)
+8.6 "What's new?" (new arrivals)
+8.7 "What are bestsellers?" (popular products)
+8.8 "Show me high-rated products" (4+ stars)
+8.9 "Find products similar to [product]" (similarity search)
+8.10 "What do other customers buy with [product]?" (cross-sell)
+
+================================================================================
+
+9. ARTICLE & BLOG POST DISCOVERY VIA CHATBOT
+================================================================================
+9.1 "Find articles about [topic]" Command
+9.2 "Show me buying guides for [product]"
+9.3 "How to [task]" (e.g., "How to clean leather bag")
+9.4 "[Product] vs [product] comparison"
+9.5 "Best [product] under $[price]" (listicles)
+9.6 "Latest blog posts" (recent content)
+9.7 "Popular articles this week" (trending)
+9.8 "Save this article to read later" (bookmark)
+9.9 "Read [article title]" (open in chat or browser)
+9.10 "Summarize this article" (AI summary of blog post)
+
+================================================================================
+
+10. PRODUCT COMPARISON VIA CHATBOT
+================================================================================
+10.1 "Compare [product A] and [product B]" Command
+10.2 "Add [product] to comparison" Command
+10.3 "Show my comparison" Command
+10.4 Comparison Table Display in Chat (price, rating, specs)
+10.5 "Which product is better?" (AI recommendation)
+10.6 "What are the pros and cons of [product]?"
+10.7 "Remove [product] from comparison" Command
+10.8 "Clear comparison" Command
+
+================================================================================
+
+11. ORDER MANAGEMENT VIA CHATBOT
+================================================================================
+11.1 "Where is my order?" (order status)
+11.2 "Track order #[number]"
+11.3 "Show my recent orders"
+11.4 "Reorder [product]" (from past orders)
+11.5 "Cancel order #[number]" (within allowed period)
+11.6 "Return order #[number]" (initiate return)
+11.7 "Download invoice for order #[number]"
+11.8 "When will my order arrive?" (delivery estimate)
+
+================================================================================
+
+12. CUSTOMER SUPPORT VIA CHATBOT
+================================================================================
+12.1 "What is your return policy?"
+12.2 "How long does shipping take?"
+12.3 "Do you ship to [country]?"
+12.4 "What payment methods do you accept?"
+12.5 "How do I apply a coupon code?"
+12.6 "Contact support" (escalate to human)
+12.7 "My account is locked" (account recovery)
+12.8 "I didn't receive my confirmation email"
+12.9 "Change my shipping address"
+12.10 "Update my payment method"
+
+================================================================================
+
+13. SHOPPING CART
+================================================================================
+13.1 Add to Cart (quantity selection)
+13.2 Remove from Cart
+13.3 Update Cart Quantity
+13.4 Cart Summary (subtotal, tax, shipping)
+13.5 Cart Persistence (saved between sessions)
+13.6 Save Cart for Later
+13.7 Move to Wishlist from Cart
+13.8 Coupon/Promo Code Application
+13.9 Gift Wrap Option
+13.10 Estimated Shipping Calculator
+13.11 Order Notes/Special Instructions
+13.12 Cart Count Badge (navigation)
+
+================================================================================
+
+14. CHECKOUT PROCESS
+================================================================================
+14.1 Guest Checkout Option
+14.2 One-Page Checkout (progressive disclosure)
+14.3 Multi-Step Checkout (shipping, payment, review)
+14.4 Saved Address Selection
+14.5 New Address Entry
+14.6 Shipping Method Selection (with prices/times)
+14.7 Payment Method Selection
+14.8 Order Summary Review
+14.9 Place Order with Confirmation
+14.10 Order Number Generation
+14.11 Email Receipt Sending
+14.12 SMS Confirmation Option
+14.13 Express Checkout (PayPal, Apple Pay, Google Pay)
+14.14 Saved Card Selection (tokenized)
+
+================================================================================
+
+15. ORDER MANAGEMENT
+================================================================================
+15.1 Order History List
+15.2 Order Detail View
+15.3 Order Status Tracking (visual timeline)
+15.4 Order Cancellation (within allowed period)
+15.5 Order Reorder (one-click reorder)
+15.6 Download Invoice/Receipt (PDF)
+15.7 Order Filtering (status, date range, value)
+15.8 Delivery Tracking (real-time map)
+15.9 Estimated Delivery Countdown
+15.10 Order Archive (hide from main view)
+
+================================================================================
+
+16. WISHLIST & FAVORITES
+================================================================================
+16.1 Add to Wishlist (heart/bookmark icon)
+16.2 Remove from Wishlist
+16.3 Move Wishlist Item to Cart
+16.4 Wishlist Collections/Folders (custom categorization)
+16.5 Price Drop Alerts (notification when price changes)
+16.6 Back-in-Stock Alerts
+16.7 Share Wishlist (generates shareable link)
+16.8 Public/Private Wishlist Toggle
+16.9 Wishlist Item Priority (high/medium/low)
+16.10 Bulk Add to Cart from Wishlist
+
+================================================================================
+
+17. PRODUCT REVIEWS & RATINGS
+================================================================================
+17.1 Write Product Review
+17.2 Star Rating (1-5 scale)
+17.3 Photo/Video Upload in Reviews
+17.4 Edit/Delete Own Review
+17.5 Review Helpful/Not Helpful Voting
+17.6 Sort Reviews (newest, highest rating, most helpful)
+17.7 Filter Reviews (by rating, with photos)
+17.8 Reply to Seller Comments
+17.9 Review Highlights (positive/negative word clouds)
+17.10 Verified Purchase Badge on Reviews
+
+================================================================================
+
+18. WHOLESALE BUYER DASHBOARD
+================================================================================
+18.1 Wholesale Registration (business license, tax ID)
+18.2 Wholesale Tier Display (Bronze, Silver, Gold, Platinum, Diamond)
+18.3 Tier Progress Bar (next tier spending required)
+18.4 Wholesale Product Catalog (special pricing)
+18.5 Volume Pricing Tiers (price breaks at quantities)
+18.6 Bulk Order Interface (spreadsheet upload)
+18.7 MOQ (Minimum Order Quantity) Display
+18.8 MOV (Minimum Order Value) Tracking
+18.9 Request Quote Button (custom pricing)
+18.10 Net Terms Payment (30/60/90 days if approved)
+18.11 Credit Limit Display (remaining balance)
+18.12 Wholesale Order History
+18.13 Reorder Templates (frequent bulk orders)
+18.14 Invoice Download (PDF)
+18.15 Tax-Exempt Certificate Management
+
+================================================================================
+
+19. LOYALTY PROGRAM
+================================================================================
+19.1 Points Dashboard (current points balance)
+19.2 Points Earning Activity (purchases, reviews, referrals)
+19.3 Points Expiration Warning
+19.4 Rewards Catalog (redeem points for discounts/gifts)
+19.5 Tier Progress (visual bar to next tier - Silver, Gold, Platinum)
+19.6 Tier Benefits Display (discounts, free shipping)
+19.7 Birthday Rewards (special offers during birth month)
+19.8 Referral Program (unique referral link, reward tracking)
+19.9 Achievement Badges (gamification milestones)
+19.10 Points History Log
+
+================================================================================
+
+20. NOTIFICATIONS CENTER
+================================================================================
+20.1 In-App Notification Bell/Icon
+20.2 Notification Categories (order, promo, price drop)
+20.3 Read/Unread Status
+20.4 Mark All as Read
+20.5 Clear All Notifications
+20.6 Push Notification Subscription (browser/device)
+20.7 Email Notification Preferences
+20.8 SMS Notification Preferences
+20.9 Order Status Notifications
+20.10 Back-in-Stock Alerts Management
+
+================================================================================
+
+21. CUSTOMER SUPPORT
+================================================================================
+21.1 Live Chat Widget (floating, with history)
+21.2 AI Chatbot (24/7 automated support)
+21.3 FAQ Section (searchable, collapsible categories)
+21.4 Support Ticket Creation
+21.5 Ticket Status Tracking
+21.6 Knowledge Base/Help Articles
+21.7 Contact Form (email support)
+21.8 Phone Support Number Display
+21.9 WhatsApp/Twitter DM Links
+21.10 Chatbot to Human Handoff
+21.11 Wholesale Support Queue (dedicated for B2B customers)
+
+================================================================================
+
+22. ACCOUNT DASHBOARD OVERVIEW
+================================================================================
+22.1 Welcome Section (personalized with name, last login)
+22.2 Quick Stats Cards (order count, wishlist items, points)
+22.3 Recent Activity Feed (orders, reviews, account changes)
+22.4 Recent Orders Summary (last 5 orders)
+22.5 Recommended Products (AI-powered)
+22.6 Account Health Indicator (profile completion)
+22.7 Announcements/Promotions Section
+
+================================================================================
+
+23. RETURNS & REFUNDS
+================================================================================
+23.1 Initiate Return Button (from order detail)
+23.2 Return Reason Selection
+23.3 Photo Upload for Return Requests
+23.4 Return Status Tracking
+23.5 Return Label Download (shipping label)
+23.6 Refund Status Tracking
+23.7 Return Policy Display (contextual)
+23.8 Return History Log
+
+================================================================================
+
+24. GIFT CARDS & STORE CREDIT
+================================================================================
+24.1 Gift Card Purchase Page
+24.2 Send Gift Card to Others (email/sms delivery)
+24.3 Gift Card Balance Check
+24.4 Apply Gift Card to Cart
+24.5 Store Credit Balance Display
+24.6 Store Credit Transaction History
+24.7 Redeem Store Credit at Checkout
+
+================================================================================
+
+25. DIGITAL PRODUCTS (if applicable)
+================================================================================
+25.1 Digital Products Library (purchased downloads)
+25.2 Download Links (with expiration counter)
+25.3 License Keys Display (copy function)
+25.4 PDF/Document Viewer (built-in)
+25.5 Download History Log
+25.6 Watermarked Previews
+
+================================================================================
+
+26. AFFILIATE PROGRAM
+================================================================================
+26.1 Affiliate Signup (from user account)
+26.2 Unique Affiliate Links (trackable per product)
+26.3 Affiliate Dashboard (clicks, sales, commissions)
+26.4 Commission Rates Display (by product type)
+26.5 Payout History (pending, paid, next payout)
+26.6 Marketing Materials Library (banners, images, sample posts)
+26.7 Best Performing Products (what to promote)
+26.8 Link Generator (create deep links)
+26.9 QR Code Generator (offline promotion)
+26.10 Social Media Share Buttons (pre-written posts)
+
+================================================================================
+
+27. ACCESSIBILITY FEATURES
+================================================================================
+27.1 Font Size Controls (increase/decrease)
+27.2 High Contrast Mode
+27.3 Reduced Motion Animation Toggle
+27.4 Screen Reader Optimized
+27.5 Keyboard Navigation Support
+27.6 Alt Text for All Images
+
+================================================================================
+
+28. MOBILE-SPECIFIC FEATURES
+================================================================================
+28.1 Bottom Navigation Bar
+28.2 Swipeable Cards (orders, products)
+28.3 Pull to Refresh (dashboard, orders)
+28.4 Touch ID / Face ID Login (if supported)
+28.5 Home Screen Widget
+28.6 Barcode Scanner (product lookup)
+28.7 Camera Integration (for review photos, returns, image search)
+28.8 Voice-to-Text (search, reviews, chatbot)
+
+================================================================================
+
+29. CART ABANDONMENT RECOVERY
+================================================================================
+29.1 Cart Saving (auto-save before leaving)
+29.2 Email Reminder (abandoned cart)
+29.3 SMS Reminder (abandoned cart)
+29.4 Cart Recovery Link (direct to checkout)
+29.5 Abandoned Cart Dashboard (view saved carts)
+
+================================================================================
+
+30. SUBSCRIPTION MANAGEMENT (if applicable)
+================================================================================
+30.1 Active Subscriptions List
+30.2 Subscription Detail (next billing, amount, frequency)
+30.3 Pause/Cancel Subscription
+30.4 Modify Subscription (quantity, variant)
+30.5 Change Billing Date
+30.6 Subscription Payment Method Update
+30.7 Subscription Order History
+
+================================================================================
+
+================================================================================
+
+32. COMPARE PRODUCTS
+================================================================================
+32.1 Add to Compare (select products)
+32.2 Comparison Table (side by side)
+32.3 Remove from Compare
+32.4 Compare up to 4 Products
+32.5 Save Comparison (shareable link)
+
+================================================================================
+
+33. RECENTLY VIEWED PRODUCTS
+================================================================================
+33.1 Recently Viewed Widget (sidebar/footer)
+33.2 Clear Recently Viewed
+33.3 Recently Viewed Persistence (across devices)
+33.4 Recently Viewed Recommendations (based on views)
+
+================================================================================
+
+34. QUICK REORDER
+================================================================================
+34.1 Order History Reorder (one click)
+34.2 Saved Carts (save cart for later)
+34.3 Reorder from Order Confirmation Email
+34.4 Scheduled Reorder (set future date)
+
+================================================================================
+
+35. EMAIL PREFERENCES
+================================================================================
+35.1 Marketing Emails Toggle
+35.2 Order Updates Toggle
+35.3 Price Drop Alerts Toggle
+35.4 Back-in-Stock Alerts Toggle
+35.5 Review Request Emails Toggle
+35.6 Newsletter Subscription
+
+================================================================================
+=========================================================
+
+================================================================================
+ PART V - COURIER-SIDE FEATURES
+================================================================================
+
+================================================================================
+                    COURIER-SIDE FEATURES - COMPLETE EDITION
+          STANDARD ECOMMERCE + WHOLESALE + AFFILIATE + AI SEARCH/CHATBOT
+================================================================================
+
+The courier app/portal handles last-mile and freight delivery for:
+- Standard customer orders (parcels)
+- Wholesale (B2B) bulk and pallet deliveries
+- Returns pickups and exchanges
+- Cash on delivery collection
+- Real-time tracking shared with customers, admin and the AI Chatbot
+
+================================================================================
+
+1. COURIER AUTHENTICATION & ACCOUNT
+================================================================================
+1.1 Courier Registration / Onboarding Invitation
+1.2 Email / Phone and Password Login
+1.3 OTP Login (SMS / WhatsApp)
+1.4 Two-Factor Authentication (2FA)
+1.5 Biometric Login (Touch ID / Face ID)
+1.6 Forgot Password / Reset
+1.7 Remember Me / Stay Logged In
+1.8 Session Management (view active devices, remote logout)
+1.9 Login History Log
+1.10 Account Type Selection (Independent Courier / Company Fleet Driver / Courier Company Admin)
+1.11 Account Deactivation Request
+
+================================================================================
+
+2. COURIER PROFILE MANAGEMENT
+================================================================================
+2.1 Profile Information (name, phone, email, emergency contact)
+2.2 Profile Photo Upload (camera or gallery, shown to customers)
+2.3 Identity Verification (national ID / passport upload)
+2.4 Driver's License Upload and Expiry Tracking
+2.5 Vehicle Information (type, plate number, capacity, photos)
+2.6 Vehicle Document Management (registration, insurance, expiry alerts)
+2.7 Delivery Zone / Service Area Preferences
+2.8 Working Hours and Availability Schedule
+2.9 Bank / Mobile Money Payout Details
+2.10 Language Preference
+2.11 Notification Preferences (push, SMS, sound alerts)
+2.12 Accessibility Settings (font size, high contrast, voice guidance)
+2.13 Profile Completion Percentage
+2.14 Verification Status Badge (pending, verified, suspended)
+2.15 Company Profile (for courier company accounts - business license, fleet size)
+
+================================================================================
+
+3. AVAILABILITY & SHIFT MANAGEMENT
+================================================================================
+3.1 Online / Offline Toggle
+3.2 Break / Busy Status
+3.3 Shift Scheduling (book and view shifts)
+3.4 Shift Start and End Check-In
+3.5 Active Hours Tracker
+3.6 Auto-Offline at End of Shift
+3.7 Zone Selection for Current Shift
+3.8 Vehicle Selection for Current Shift
+3.9 Capacity Status (remaining load capacity)
+3.10 Pre-Shift Vehicle Checklist (tires, fuel, cargo secured)
+
+================================================================================
+
+4. COURIER DASHBOARD OVERVIEW
+================================================================================
+4.1 Welcome Section (personalized, online status)
+4.2 Today's Summary Cards (deliveries done, pending, earnings)
+4.3 Active Delivery Widget (current task at a glance)
+4.4 Upcoming Assignments List
+4.5 Weekly Performance Snapshot
+4.6 Rating and Score Display
+4.7 Announcements from Admin
+4.8 Incentive / Bonus Progress Widget
+4.9 Quick Actions (go online, scan package, report issue)
+4.10 Weather and Traffic Alert Widget
+
+================================================================================
+
+5. DELIVERY ASSIGNMENT & DISPATCH
+================================================================================
+5.1 New Delivery Request Notification (push with sound)
+5.2 Delivery Offer Details (pickup, drop-off, distance, payout, package size)
+5.3 Accept / Decline Delivery Offer
+5.4 Offer Countdown Timer (auto-expire)
+5.5 Decline Reason Selection
+5.6 Manual Assignment by Admin (accepted automatically or with confirmation)
+5.7 Auto-Assignment (nearest, rating-based, load-based)
+5.8 Batch / Multi-Stop Delivery Assignments
+5.9 Task Queue (ordered list of deliveries)
+5.10 Reassign / Hand Off Delivery Request (to admin or another courier)
+5.11 Scheduled and Future Delivery Jobs
+5.12 Delivery Priority Indicators (express, same-day, standard)
+5.13 Available Jobs Board (pick jobs manually)
+5.14 Freight / Wholesale Job Assignment (pallet and bulk deliveries)
+
+================================================================================
+
+6. PICKUP MANAGEMENT
+================================================================================
+6.1 Pickup Location Details (warehouse, seller, customer for returns)
+6.2 Navigate to Pickup
+6.3 Arrived at Pickup Confirmation
+6.4 Package Scan on Pickup (barcode / QR)
+6.5 Package Count Verification (multi-package orders)
+6.6 Package Condition Photo at Pickup
+6.7 Pickup Handover Signature (warehouse staff)
+6.8 Report Missing / Damaged Item at Pickup
+6.9 Pickup Waiting Time Tracker
+6.10 Contact Warehouse / Seller
+6.11 Wholesale Load Verification (cartons, pallets, weights)
+6.12 Pickup Confirmation with Timestamp and GPS
+
+================================================================================
+
+7. NAVIGATION & ROUTING
+================================================================================
+7.1 In-App Turn-by-Turn Navigation
+7.2 Open in External Maps (Google Maps, Waze, Apple Maps)
+7.3 Route Optimization for Multi-Stop Deliveries
+7.4 Manual Stop Reordering (drag-and-drop)
+7.5 Real-Time Traffic Awareness
+7.6 ETA Calculation per Stop
+7.7 Alternative Route Suggestions
+7.8 Delivery Address Map Pin with Customer Notes
+7.9 Offline Map Support (poor connectivity areas)
+7.10 Restricted Zone / Road Alerts
+7.11 Voice Navigation Guidance
+7.12 Distance and Duration Summary per Route
+
+================================================================================
+
+8. DELIVERY EXECUTION
+================================================================================
+8.1 Delivery Detail View (address, customer, items, instructions)
+8.2 Delivery Status Updates (picked up, on the way, arrived, delivered)
+8.3 "On My Way" Notification to Customer
+8.4 Arrived at Destination Confirmation
+8.5 Customer Delivery Instructions Display (gate code, leave at door)
+8.6 Call Customer (masked number)
+8.7 Message Customer (in-app chat / SMS)
+8.8 Proof of Delivery - Photo Capture
+8.9 Proof of Delivery - Customer Signature
+8.10 Proof of Delivery - OTP / PIN Verification
+8.11 Proof of Delivery - QR Code Scan by Customer
+8.12 Recipient Name Capture (if delivered to someone else)
+8.13 Age-Restricted Delivery ID Check
+8.14 Delivery Confirmation with Timestamp and GPS
+8.15 Leave at Safe Place Option (with photo)
+8.16 Delivery to Pickup Point / Locker Option
+8.17 Wholesale Delivery Checklist (count cartons, inspect condition, receiving signature)
+8.18 Customer Rating Prompt After Delivery
+
+================================================================================
+
+9. FAILED DELIVERY & EXCEPTIONS
+================================================================================
+9.1 Customer Not Available Report
+9.2 Wrong / Incomplete Address Report
+9.3 Customer Refused Delivery
+9.4 Failed Attempt Reason Selection
+9.5 Failed Attempt Photo Evidence
+9.6 Wait Timer Before Marking Failed
+9.7 Reschedule Delivery Request (customer notified)
+9.8 Return to Warehouse Workflow
+9.9 Damaged Package Report (photo, description)
+9.10 Lost Package Report
+9.11 Unsafe Location Report
+9.12 Vehicle Breakdown / Delay Report
+9.13 Contact Admin from Exception Screen
+9.14 Delivery Attempt History Log
+
+================================================================================
+
+10. CASH ON DELIVERY (COD) & PAYMENTS
+================================================================================
+10.1 COD Amount Display on Delivery
+10.2 Confirm Cash Collected
+10.3 Partial Payment / Change Calculator
+10.4 Digital Payment Collection (QR code, mobile money, card reader)
+10.5 Payment Receipt Sending (SMS / email)
+10.6 COD Wallet (cash currently held by courier)
+10.7 Cash Deposit / Remittance Submission
+10.8 Cash Remittance Deadline Alerts
+10.9 COD Reconciliation History
+10.10 Wholesale Payment on Delivery (invoice settlement)
+10.11 Report Payment Issue (customer disputes amount)
+
+================================================================================
+
+11. PACKAGE SCANNING & VERIFICATION
+================================================================================
+11.1 Barcode Scanner (camera-based)
+11.2 QR Code Scanner
+11.3 Manual Tracking Number Entry
+11.4 Package Verification Against Order
+11.5 Bulk Scan Mode (load multiple packages)
+11.6 Scan Error Handling (wrong package alert)
+11.7 Package Weight and Dimension Confirmation
+11.8 Fragile / Special Handling Alerts
+11.9 Chain of Custody Log (who handled package and when)
+11.10 Manifest View (list of packages loaded)
+
+================================================================================
+
+12. RETURNS & EXCHANGES PICKUP
+================================================================================
+12.1 Return Pickup Assignment
+12.2 Return Pickup Details (reason, item description, customer photos)
+12.3 Return Package Condition Check
+12.4 Return Photo Capture
+12.5 Return Label Scan
+12.6 Customer Signature on Return Pickup
+12.7 Customer Not Available for Return Pickup Report
+12.8 Deliver Return to Warehouse Confirmation
+12.9 Exchange Delivery (deliver new item and collect old item in one visit)
+12.10 Return Status Updates (synced to customer and admin)
+12.11 Return Pickup History
+
+================================================================================
+
+13. EARNINGS & PAYOUTS
+================================================================================
+13.1 Earnings Dashboard (today, week, month)
+13.2 Earnings Per Delivery Breakdown (base, distance, bonuses)
+13.3 Tips Display and History
+13.4 Incentives and Bonuses (peak hours, streaks, targets)
+13.5 Surge / Peak Pricing Indicator
+13.6 Wallet Balance
+13.7 Payout Request (instant or scheduled)
+13.8 Payout History (pending, paid, next payout)
+13.9 Payout Methods (bank, mobile money, cash)
+13.10 Deductions and Penalties Display (with reasons)
+13.11 Earnings Statement Download (PDF)
+13.12 Tax Documents
+13.13 Fuel Allowance / Expense Submission
+13.14 Wholesale and Freight Job Rates Display
+13.15 COD Balance Offset Against Earnings
+
+================================================================================
+
+14. DELIVERY HISTORY
+================================================================================
+14.1 Completed Deliveries List
+14.2 Delivery Detail View (proof, timestamps, route)
+14.3 Filter by Date, Status, Type (retail, wholesale, return)
+14.4 Search by Order / Tracking Number
+14.5 Cancelled and Failed Deliveries List
+14.6 Download Proof of Delivery
+14.7 Route Replay (map of completed route)
+14.8 Export History (CSV / PDF)
+
+================================================================================
+
+15. RATINGS, PERFORMANCE & SCORING
+================================================================================
+15.1 Customer Ratings and Reviews Received
+15.2 Average Rating Display
+15.3 On-Time Delivery Rate
+15.4 Acceptance Rate
+15.5 Completion Rate
+15.6 Cancellation Rate
+15.7 Performance Tier Level (Bronze, Silver, Gold, Platinum)
+15.8 Tier Progress Bar (requirements to reach next tier)
+15.9 Tier Benefits Display (priority jobs, higher rates)
+15.10 Feedback and Improvement Tips
+15.11 Achievement Badges (milestones, streaks)
+15.12 Leaderboard (optional, by zone)
+15.13 Report Unfair Rating / Dispute Review
+
+================================================================================
+
+16. NOTIFICATIONS CENTER
+================================================================================
+16.1 In-App Notification Bell / Inbox
+16.2 New Job Alerts (with sound and vibration)
+16.3 Delivery Update Alerts (address change, customer note, cancellation)
+16.4 Payout and Earnings Notifications
+16.5 Document Expiry Reminders (license, insurance)
+16.6 Admin Announcements and Broadcasts
+16.7 Shift Reminders
+16.8 Read / Unread Status
+16.9 Mark All as Read / Clear All
+16.10 Notification Categories and Filters
+16.11 Do Not Disturb Mode (outside shift)
+16.12 Push / SMS Fallback Notifications
+
+================================================================================
+
+17. COMMUNICATION & SUPPORT
+================================================================================
+17.1 In-App Chat with Customer
+17.2 Masked Phone Calls (privacy protected)
+17.3 Pre-Written Quick Messages ("I'm outside", "Running 5 min late")
+17.4 In-App Chat with Dispatcher / Admin
+17.5 Emergency / SOS Button (alerts admin with live location)
+17.6 Courier Support Ticket Creation
+17.7 Ticket Status Tracking
+17.8 Courier FAQ and Help Center
+17.9 Training Materials and Guides
+17.10 Report Issue With Customer or Order
+17.11 Live Support Chat (courier support agents)
+17.12 Wholesale Delivery Support Line
+17.13 Multi-Language Message Translation
+
+================================================================================
+
+18. SAFETY & COMPLIANCE
+================================================================================
+18.1 SOS / Panic Button
+18.2 Live Location Sharing with Emergency Contact
+18.3 Accident Report Submission
+18.4 Incident Reporting (theft, harassment, unsafe area)
+18.5 Safety Tips and Alerts
+18.6 Speed / Driving Behavior Monitoring (optional)
+18.7 Mandatory Document Verification Before Going Online
+18.8 Background Check Status
+18.9 Terms and Conditions / Code of Conduct Acceptance
+18.10 Health and Safety Checklists (cold chain, hazardous goods handling)
+18.11 Temperature Log for Cold-Chain Deliveries
+18.12 Privacy Compliance (customer data hidden after delivery)
+
+================================================================================
+
+19. WHOLESALE & FREIGHT DELIVERY FEATURES
+================================================================================
+19.1 Wholesale Job Type Identification (badge on job)
+19.2 Load Details (cartons, pallets, weight, volume)
+19.3 Vehicle Suitability Check (capacity, lift-gate, refrigeration)
+19.4 Loading Helper / Equipment Requirement Display
+19.5 Business Delivery Window Display (receiving hours)
+19.6 Dock / Warehouse Delivery Instructions
+19.7 Multi-Drop Wholesale Route Planning
+19.8 Purchase Order (PO) Number Verification at Delivery
+19.9 Delivery Note and Invoice Handover
+19.10 Receiving Signature and Stamp Capture
+19.11 Shortage / Damage Note at Delivery (received vs ordered)
+19.12 Partial Delivery Handling
+19.13 Tax-Exempt Delivery Documentation
+19.14 Detention / Waiting Time Charges Log
+
+================================================================================
+
+20. FLEET & COMPANY ADMIN FEATURES (Courier Companies)
+================================================================================
+20.1 Add / Remove Drivers Under Company Account
+20.2 Driver Performance Overview
+20.3 Vehicle Fleet Management
+20.4 Assign Deliveries to Own Drivers
+20.5 Live Fleet Map
+20.6 Company Earnings Dashboard
+20.7 Driver Payout Splitting
+20.8 Company Document Management
+20.9 Company Support Access
+20.10 Fleet Reports (deliveries, on-time rate, failures)
+
+================================================================================
+
+21. LIVE TRACKING & LOCATION SHARING
+================================================================================
+21.1 Real-Time GPS Location Broadcasting (during active delivery)
+21.2 Live Tracking Link for Customer (map with ETA)
+21.3 Tracking Visible to Admin Dashboard
+21.4 Chatbot Order Tracking Data Feed ("Where is my order?")
+21.5 Background Location Permission Handling
+21.6 Battery-Optimized Tracking Mode
+21.7 Geofence Auto-Updates (arrived at pickup / drop-off)
+21.8 Location History (route breadcrumbs)
+21.9 Location Sharing Pause Outside Active Delivery (privacy)
+21.10 Lost Signal Handling and Data Sync on Reconnect
+
+================================================================================
+
+22. ACCESSIBILITY FEATURES
+================================================================================
+22.1 Font Size Controls (increase/decrease)
+22.2 High Contrast Mode
+22.3 Dark Mode / Night Mode (for night deliveries)
+22.4 Reduced Motion Toggle
+22.5 Voice Guidance and Voice Commands (hands-free while driving)
+22.6 Screen Reader Optimized
+22.7 Large Touch Targets (easy use with gloves)
+22.8 Multi-Language Support
+
+================================================================================
+
+23. MOBILE-SPECIFIC FEATURES
+================================================================================
+23.1 Bottom Navigation Bar
+23.2 Swipe-to-Confirm Buttons (prevent accidental status change)
+23.3 Pull to Refresh (jobs, history)
+23.4 Camera Integration (scan, proof of delivery, damage photos)
+23.5 Offline Mode (cache jobs, queue updates, sync later)
+23.6 Background Operation with Persistent Notification
+23.7 Home Screen Widget (active delivery, online toggle)
+23.8 Bluetooth Printer / Scanner Support (labels, receipts)
+23.9 Low Data Mode
+23.10 Voice-to-Text (notes, messages)
+23.11 Battery and Connectivity Warnings
+23.12 App Update Prompts and Forced Updates
+
+================================================================================
+
+24. TRAINING & ONBOARDING
+================================================================================
+24.1 Onboarding Walkthrough (first login)
+24.2 Training Modules (videos, guides)
+24.3 Knowledge Quizzes and Certification
+24.4 Delivery Standards and Handling Guidelines
+24.5 Wholesale and Freight Handling Training
+24.6 Policy Updates Acknowledgement
+24.7 Practice / Demo Delivery Mode
+
+================================================================================
+
+25. REFERRAL & INCENTIVE PROGRAMS
+================================================================================
+25.1 Refer a Courier (unique referral link)
+25.2 Referral Reward Tracking
+25.3 Peak Hour Bonuses
+25.4 Weekly / Monthly Target Bonuses
+25.5 Streak Rewards (consecutive on-time deliveries)
+25.6 Zone Demand Heat Map (where to go for more jobs)
+25.7 Promotional Campaigns and Challenges
+25.8 Bonus History Log
+
+================================================================================
+
+26. COURIER SETTINGS
+================================================================================
+26.1 Navigation App Preference
+26.2 Sound and Vibration Settings
+26.3 Auto-Accept Rules (optional, by distance/payout)
+26.4 Maximum Delivery Distance Setting
+26.5 Preferred Delivery Types (retail, wholesale, returns, COD)
+26.6 Language and Region Settings
+26.7 Data Usage and Sync Settings
+26.8 Privacy Settings and Data Download
+26.9 Change Password / PIN
+26.10 Logout and Switch Account
+
+================================================================================
+
+27. DELIVERY COMMUNICATION WITH AI CHATBOT & CUSTOMER
+================================================================================
+27.1 Delivery Status Feed to Chatbot (customer can ask "where is my order?")
+27.2 Automated Customer Updates (dispatched, nearby, delivered)
+27.3 Delivery Rescheduling Requests Received from Chatbot / Customer
+27.4 Address Change Requests Received Before Dispatch
+27.5 Delivery Instruction Updates Pushed to Courier in Real Time
+27.6 Customer Feedback and Rating Sync
+
+================================================================================
+
+================================================================================
+ PART VI - AFFILIATE-SIDE FEATURES
+================================================================================
+
+================================================================================
+                    AFFILIATE-SIDE FEATURES - COMPLETE EDITION
+          STANDARD ECOMMERCE + WHOLESALE + AFFILIATE + AI SEARCH/CHATBOT
+================================================================================
+
+The affiliate portal/app lets affiliates promote products, track performance
+and get paid, across:
+- Standard retail products
+- Wholesale (B2B) referrals
+- Content (articles, guides) promotion
+- AI-assisted product discovery and link generation
+
+================================================================================
+
+1. AFFILIATE AUTHENTICATION & ACCOUNT
+================================================================================
+1.1 Affiliate Registration / Application (from user account or public form)
+1.2 Email / Password Login
+1.3 Social Login (Google, Facebook, Apple)
+1.4 Two-Factor Authentication (2FA)
+1.5 Forgot Password / Reset
+1.6 Remember Me Functionality
+1.7 Session Management (view active devices)
+1.8 Login History Log
+1.9 Application Status Tracking (pending, approved, rejected)
+1.10 Account Type Selection (Individual Influencer / Content Site / Business / Agency)
+1.11 Account Deactivation Request
+
+================================================================================
+
+2. AFFILIATE PROFILE MANAGEMENT
+================================================================================
+2.1 Profile Information (name, email, phone)
+2.2 Avatar / Brand Logo Upload
+2.3 Bio / About Section
+2.4 Website / Social Media Channel Links
+2.5 Audience Details (platform, follower count, niche)
+2.6 Tax Information (W-9/W-8, tax ID)
+2.7 Payout Method Setup (bank, PayPal, mobile money)
+2.8 Change Password
+2.9 Communication Preferences (email/SMS toggles)
+2.10 Language Preference
+2.11 Currency Preference
+2.12 Time Zone Setting
+2.13 Profile Completion Percentage
+2.14 Agency / Sub-Affiliate Management (for agency accounts)
+
+================================================================================
+
+3. AFFILIATE DASHBOARD OVERVIEW
+================================================================================
+3.1 Welcome Section (personalized, last login)
+3.2 Quick Stats Cards (clicks, conversions, commissions, pending payout)
+3.3 Performance Chart (clicks and sales over time)
+3.4 Recent Activity Feed (clicks, sales, payouts)
+3.5 Commission Tier Status Display
+3.6 Top Performing Links Widget
+3.7 Announcements and Promotions Section
+3.8 Goal / Target Progress Tracker
+3.9 Date Range Comparison (vs previous period)
+3.10 AI-Suggested Products to Promote
+
+================================================================================
+
+4. LINK & ASSET GENERATION
+================================================================================
+4.1 Unique Affiliate Link Generator (trackable per product)
+4.2 Deep Link Generator (link directly to any product/category/page)
+4.3 Bulk Link Generator (multiple products at once)
+4.4 Link Shortener / Custom Short Links
+4.5 Link Naming / Labeling (for tracking campaigns)
+4.6 QR Code Generator (offline promotion)
+4.7 Browser Extension / Link Converter Tool
+4.8 Coupon Code Assignment (unique discount code tied to affiliate)
+4.9 Banner Ad Generator (multiple sizes)
+4.10 Widget Generator (embeddable product carousels)
+4.11 UTM Parameter Builder
+4.12 Link Expiry / Scheduling
+4.13 AI Product Search for Link Creation (find products by description)
+
+================================================================================
+
+5. MARKETING MATERIALS LIBRARY
+================================================================================
+5.1 Banner Image Library (by size, category, campaign)
+5.2 Product Image Library (high-res, lifestyle shots)
+5.3 Video Assets Library (product demos, ads)
+5.4 Sample Social Media Posts (pre-written captions)
+5.5 Email Marketing Templates
+5.6 Sample Blog Post / Article Content
+5.7 Brand Guidelines and Logo Kit
+5.8 Seasonal / Campaign-Specific Assets
+5.9 Download History (assets used)
+5.10 Asset Search and Filter (by category, product, format)
+5.11 New Asset Notifications
+
+================================================================================
+
+6. AFFILIATE PRODUCT CATALOG & DISCOVERY
+================================================================================
+6.1 Browse Full Product Catalog (promotable products)
+6.2 AI Natural Language Product Search ("find eco-friendly bags")
+6.3 Filter by Commission Rate
+6.4 Filter by Category, Price, Popularity
+6.5 Best Performing Products Widget (what converts well)
+6.6 Trending Products Widget
+6.7 New Product Launch Alerts
+6.8 High-Commission Product Highlights
+6.9 Wholesale Referral Program Catalog (B2B leads)
+6.10 Exclusive / Early-Access Products for Top Affiliates
+6.11 Product Detail View with Affiliate-Specific Data (conversion rate, avg order value)
+6.12 Save / Favorite Products to Promote Later
+
+================================================================================
+
+7. CLICK & CONVERSION TRACKING
+================================================================================
+7.1 Real-Time Click Tracking
+7.2 Click Source Breakdown (by link, campaign, channel)
+7.3 Conversion Tracking (sales attributed to affiliate)
+7.4 Click-to-Conversion Rate Display
+7.5 Attribution Window / Cookie Duration Display
+7.6 Order Detail View for Attributed Sales (product, value, date)
+7.7 Multi-Touch Attribution Reporting (if applicable)
+7.8 Device and Platform Breakdown (mobile, desktop, app)
+7.9 Geographic Performance Breakdown (clicks/sales by region)
+7.10 Wholesale Referral / Lead Tracking (B2B signups referred)
+7.11 Fraud / Invalid Click Flagging Visibility
+
+================================================================================
+
+8. COMMISSION & EARNINGS MANAGEMENT
+================================================================================
+8.1 Commission Dashboard (pending, approved, paid)
+8.2 Commission Rate Display (by product/category)
+8.3 Commission Tier Progress (spending/sales-based tier upgrades)
+8.4 Tier Benefits Display (higher rates, exclusive products)
+8.5 Per-Sale Commission Breakdown
+8.6 Bonus and Incentive Tracking (campaign-specific bonuses)
+8.7 Commission Adjustment Log (reversals, refund deductions)
+8.8 Estimated Next Payout Amount
+8.9 Lifetime Earnings Summary
+8.10 Wholesale Referral Commission Tracking (separate rate structure)
+
+================================================================================
+
+9. PAYOUT MANAGEMENT
+================================================================================
+9.1 Payout History (pending, processing, paid)
+9.2 Next Payout Date Display
+9.3 Minimum Payout Threshold Display
+9.4 Payout Method Selection (bank transfer, PayPal, mobile money, store credit)
+9.5 Request Manual Payout (if eligible)
+9.6 Payout Statement Download (PDF)
+9.7 Tax Document Download (1099, annual summary)
+9.8 Currency Conversion Display (for international affiliates)
+9.9 Failed Payout Notification and Resolution
+9.10 Payout Schedule Preferences (weekly, monthly)
+
+================================================================================
+
+10. CAMPAIGN MANAGEMENT
+================================================================================
+10.1 Create Custom Campaign (group links by promotion/channel)
+10.2 Campaign Performance Dashboard
+10.3 A/B Test Different Links / Creatives
+10.4 Campaign Start/End Date Scheduling
+10.5 Campaign-Specific Coupon Codes
+10.6 Seasonal Campaign Opt-In (Black Friday, holiday promos)
+10.7 Campaign Archive
+10.8 Campaign Notes and Tags
+
+================================================================================
+
+11. REPORTS & ANALYTICS
+================================================================================
+11.1 Performance Reports (clicks, conversions, revenue, commission)
+11.2 Custom Date Range Reports
+11.3 Product-Level Performance Report
+11.4 Link-Level Performance Report
+11.5 Channel/Source Performance Report (social, blog, email, YouTube)
+11.6 Comparison Reports (period over period)
+11.7 Export Reports (CSV, Excel, PDF)
+11.8 Scheduled Report Emails
+11.9 Wholesale Referral Reports
+11.10 Visual Charts and Graphs (trend lines, bar charts)
+
+================================================================================
+
+12. CONTENT & ARTICLE COLLABORATION
+================================================================================
+12.1 Sponsored Content Opportunities Board
+12.2 Submit Content for Review (blog post, video link)
+12.3 Content Approval Status Tracking
+12.4 Content Brief / Guidelines Access
+12.5 Product Seeding Requests (request free samples to review)
+12.6 Content Performance Tracking (clicks/sales from published content)
+12.7 Guest Article Submission for Store Blog
+12.8 AI-Assisted Content Ideas (trending topics, product angles)
+
+================================================================================
+
+13. NOTIFICATIONS CENTER
+================================================================================
+13.1 In-App Notification Bell / Icon
+13.2 Notification Categories (sale, payout, commission, program updates)
+13.3 New Sale / Conversion Alert
+13.4 Payout Processed Alert
+13.5 Commission Approved / Reversed Alert
+13.6 Tier Upgrade Notification
+13.7 New Product / Campaign Launch Alert
+13.8 Read / Unread Status
+13.9 Mark All as Read / Clear All
+13.10 Push Notification Subscription
+13.11 Email Notification Preferences
+13.12 SMS Notification Preferences
+
+================================================================================
+
+14. AFFILIATE SUPPORT
+================================================================================
+14.1 Live Chat / AI Chatbot Support
+14.2 FAQ Section (searchable, categorized)
+14.3 Support Ticket Creation
+14.4 Ticket Status Tracking
+14.5 Knowledge Base / Getting Started Guides
+14.6 Affiliate Program Terms and Conditions Access
+14.7 Dedicated Account Manager Contact (for top-tier affiliates)
+14.8 Community Forum / Affiliate Group Access
+14.9 Onboarding Walkthrough (first login)
+14.10 Training Webinars / Video Tutorials
+
+================================================================================
+
+15. REFERRAL PROGRAM (Refer Other Affiliates)
+================================================================================
+15.1 "Refer an Affiliate" Unique Link
+15.2 Referral Signup Tracking
+15.3 Referral Bonus / Override Commission Display
+15.4 Referral History Log
+15.5 Sub-Affiliate Performance Overview (agency accounts)
+
+================================================================================
+
+16. COMPLIANCE & DISCLOSURE
+================================================================================
+16.1 FTC / Advertising Disclosure Guidelines Access
+16.2 Disclosure Statement Templates
+16.3 Program Rules and Prohibited Practices Display
+16.4 Brand Usage Guidelines
+16.5 Agreement Acceptance / Re-Acceptance Log
+16.6 Compliance Warning Notifications (policy violations)
+16.7 Trademark / Bidding Restrictions Display (for paid search affiliates)
+
+================================================================================
+
+17. LEADERBOARD & GAMIFICATION
+================================================================================
+17.1 Affiliate Leaderboard (top performers, opt-in)
+17.2 Achievement Badges (milestones: first sale, 100 sales, etc.)
+17.3 Monthly / Seasonal Challenges
+17.4 Bonus Rewards for Top Performers
+17.5 Progress Bars Toward Next Milestone
+
+================================================================================
+
+18. MOBILE-SPECIFIC FEATURES
+================================================================================
+18.1 Bottom Navigation Bar
+18.2 Swipeable Stat Cards
+18.3 Pull to Refresh (dashboard, reports)
+18.4 Quick Share Buttons (share link directly to social apps)
+18.5 Mobile Link Generator (on-the-go)
+18.6 Push Notification Deep Links (tap to view sale detail)
+18.7 Home Screen Widget (earnings snapshot)
+18.8 Camera Integration (scan QR to test links, upload content)
+
+================================================================================
+
+19. ACCESSIBILITY FEATURES
+================================================================================
+19.1 Font Size Controls (increase/decrease)
+19.2 High Contrast Mode
+19.3 Reduced Motion Animation Toggle
+19.4 Screen Reader Optimized
+19.5 Keyboard Navigation Support
+19.6 Alt Text for All Images
+
+================================================================================
+
+20. AFFILIATE SETTINGS
+================================================================================
+20.1 Notification Preferences
+20.2 Default Currency and Language
+20.3 Default Payout Method
+20.4 Privacy Settings (public profile toggle for leaderboard)
+20.5 Connected Social Accounts Management
+20.6 API Access / Developer Keys (for advanced affiliates/agencies)
+20.7 Data Export / Account Data Download
+20.8 Account Closure Request
+
+================================================================================
+
+================================================================================
+ PART VII - UI / UX FEATURES
+================================================================================
+
+================================================================================
+                    UI / UX FEATURES - COMPLETE EDITION
+     MOBILE-RESPONSIVE · GLASS THEME · MODERN UI · MULTI-ROLE · GROUP BUYING
+================================================================================
+
+This defines the shared interface system used across all five apps/portals:
+Client, Vendor, Courier, Affiliate and Super Admin. One design language, one
+navigation pattern, one chat pattern — each role sees the same system,
+scoped to what's relevant to them.
+
+================================================================================
+
+1. GLASS THEME / VISUAL DESIGN SYSTEM
+================================================================================
+1.1 Glassmorphism Surface Style (frosted, translucent cards with blur)
+1.2 Layered Background (gradient mesh / soft glow blobs behind glass layers)
+1.3 Global Design Tokens (color palette, spacing scale, radius scale, shadows)
+1.4 Light Mode / Dark Mode (auto-detect device setting + manual override)
+1.5 Accent Color per Role (subtle tint distinguishing Client / Courier / Vendor
+    / Affiliate / Super Admin without changing the core system)
+1.6 Typography System (one display + one body typeface, consistent type scale)
+1.7 Iconography Set (single consistent icon style across all roles)
+1.8 Elevation & Depth Rules (which elements float above glass, which sit flush)
+1.9 Motion Guidelines (one deliberate entrance animation, functional
+    micro-interactions only — no decorative animation on every element)
+1.10 Empty State Illustrations/Patterns (cart empty, no orders, no jobs)
+1.11 Loading States (skeleton screens, shimmer on glass cards)
+1.12 Error & Toast Notification Style (consistent across roles)
+1.13 Design System Documentation / Style Guide Reference
+
+================================================================================
+
+2. RESPONSIVE LAYOUT & GRID
+================================================================================
+2.1 Mobile-First Responsive Grid (fluid breakpoints: mobile, tablet, desktop)
+2.2 Adaptive Layout Shell (side nav on desktop/tablet, bottom nav on mobile)
+2.3 Safe-Area Handling (notch, home indicator, status bar insets)
+2.4 Touch Target Sizing (minimum tappable area on all interactive elements)
+2.5 Orientation Support (portrait and landscape)
+2.6 Responsive Typography Scaling
+2.7 Responsive Image and Media Handling (no horizontal scroll, fluid media)
+2.8 Progressive Web App Behavior (installable, works app-like in browser)
+2.9 Offline / Poor-Connectivity Fallback States
+2.10 Cross-Device Continuity (resume session on another device)
+
+================================================================================
+
+3. NAVIGATION SYSTEM
+================================================================================
+3.1 Side Navigation Bar (desktop/tablet — collapsible, icon + label)
+3.2 Bottom Tab Navigation (mobile — 3–5 primary destinations)
+3.3 Floating Action Button (FAB) - Primary Context Action per Screen
+3.4 FAB Speed-Dial / Expandable Menu (multiple quick actions from one FAB)
+3.5 Top Bar (search, role switcher where applicable, avatar/profile access)
+3.6 Breadcrumb / Back Navigation (deep screens)
+3.7 Role Switcher Control (for accounts with more than one role, e.g. vendor
+    staff who also courier, or admin previewing another role's view)
+3.8 Notification Bell with Badge Count (global, in top bar)
+3.9 Quick Search (global search accessible from any screen)
+3.10 Active Route Highlighting (current section indicated in nav)
+3.11 Collapsed/Expanded Side Nav Toggle (save screen space)
+3.12 Gesture Navigation (swipe back, swipe between tabs on mobile)
+
+================================================================================
+
+4. MODERN CHAT INTERFACE (WHATSAPP-STYLE SUPPORT)
+================================================================================
+4.1 Chat List / Inbox View (conversation threads, unread indicators)
+4.2 Message Bubble Interface (sent/received styling, timestamps)
+4.3 Typing Indicator ("Support is typing…")
+4.4 Read Receipts (sent, delivered, read states)
+4.5 Online / Last Seen Status Indicator
+4.6 Text Message Input with Emoji Picker
+4.7 Attach Photo / Document / Order Reference in Chat
+4.8 Voice Note Recording and Playback
+4.9 Quick Reply Suggestion Chips (common questions/actions)
+4.10 Message Search Within Conversation
+4.11 Pin Important Message (e.g. delivery address confirmation)
+4.12 Reply-to-Message Threading (quote a specific message)
+4.13 Forward Message (e.g. forward order issue to another agent)
+4.14 Chat with Human Agent vs AI Chatbot (clear mode indicator, seamless handoff)
+4.15 In-Chat Action Cards (order status card, delivery ETA card, payment
+    request card rendered inline in the conversation)
+4.16 Push Notification for New Messages
+4.17 Chat History Persistence and Search
+4.18 Group Chat Support (e.g. vendor + courier + customer on one order issue)
+4.19 Role-Specific Chat Channels:
+     - Client ↔ Support / Client ↔ Courier (delivery-specific thread)
+     - Vendor ↔ Support / Vendor ↔ Super Admin (compliance, payouts)
+     - Courier ↔ Dispatch / Courier ↔ Customer (masked, delivery-scoped)
+     - Affiliate ↔ Support (program and payout questions)
+     - Super Admin ↔ Any Role (escalations, broadcast announcements)
+4.20 Broadcast / Announcement Messages (one-to-many, from Super Admin)
+4.21 Muted Conversations / Notification Preferences per Thread
+4.22 Archive / Delete Conversation
+
+================================================================================
+
+5. FLOATING ACTION BUTTON (FAB) BEHAVIOR BY ROLE
+================================================================================
+5.1 Client FAB — Quick Reorder / Start New Order / Scan Barcode
+5.2 Courier FAB — Go Online-Offline Toggle / Scan Package
+5.3 Vendor FAB — Add Product / Confirm Next Order
+5.4 Affiliate FAB — Generate New Link
+5.5 Super Admin FAB — Quick Broadcast / Jump to Routing Queue
+5.6 Context-Aware FAB (changes action depending on current screen)
+5.7 FAB Long-Press for Secondary Actions
+5.8 FAB Hide-on-Scroll (stays out of the way while reading lists)
+
+================================================================================
+
+6. GROUP BUYING INTERFACE
+================================================================================
+6.1 Group Buy Product Card (progress bar toward unlocked price)
+6.2 Live Participant Count and Avatar Stack (who has joined)
+6.3 Countdown Timer (time left to reach group target)
+6.4 Tiered Pricing Display (price drops shown per quantity threshold)
+6.5 "Join This Batch" Action (one tap to commit)
+6.6 "Start a Group Buy" Action (client-initiated, invite others)
+6.7 Invite Friends/Neighbors to Join (share link, contacts, WhatsApp-style share)
+6.8 Group Buy Chat Thread (participants can coordinate/chat in-app)
+6.9 Group Buy Status Notifications (target reached, time running out, failed)
+6.10 Automatic Refund/Cancellation Flow if Target Not Met
+6.11 My Group Buys Dashboard (active, completed, expired)
+6.12 Neighborhood / Zone-Based Group Buy Discovery (nearby active batches)
+6.13 Group Buy Order Splitting for Fulfillment (single vendor pick, multi-recipient delivery)
+6.14 Vendor-Side Group Buy Demand Visibility (feeds into Vendor Section 12
+     Advance/Scheduled Ordering capacity planning)
+6.15 Super Admin Group Buy Oversight (monitor active batches, fraud checks)
+
+================================================================================
+
+7. ROLE-SPECIFIC DASHBOARD UI PATTERNS
+================================================================================
+7.1 Client Home — Delivery status hero card, quick actions (book later, gift,
+    join group buy), recent orders list
+7.2 Vendor Home — Pending orders queue, stock alerts, storefront performance glass cards
+7.3 Courier Home — Online/offline state, active delivery card with fee field,
+    job queue list
+7.4 Affiliate Home — Earnings glass card, link generator, top product card
+7.5 Super Admin Home — Platform stat cards, live routing queue, system alerts
+7.6 Consistent Card Component Library (stat card, list-item card, action card
+    reused across all five roles)
+7.7 Consistent Status Pill / Badge System (color-coded: success, pending,
+    warning, info — same meaning across every role)
+7.8 Consistent Empty and Zero-State Treatment Across Roles
+
+================================================================================
+
+8. FORMS & INPUT PATTERNS
+================================================================================
+8.1 Glass-Styled Input Fields (consistent focus, error, disabled states)
+8.2 Inline Validation (real-time feedback, not just on submit)
+8.3 Stepper / Multi-Step Forms (checkout, vendor onboarding, wholesale application)
+8.4 Date & Time Picker (for advance/scheduled grocery booking)
+8.5 Quantity Stepper Control (+/- for cart and bulk orders)
+8.6 Toggle Switches (online/offline, notification preferences, feature flags)
+8.7 Segmented Controls (role switcher, view toggles)
+8.8 Slider Controls (price range filters, delivery fee setting)
+8.9 File/Image Upload with Drag-and-Drop and Preview
+8.10 Autosave Indicators (draft saved, changes synced)
+
+================================================================================
+
+9. ACCESSIBILITY & INCLUSIVE DESIGN
+================================================================================
+9.1 Visible Keyboard Focus States
+9.2 Screen Reader Labels on All Interactive Elements
+9.3 Sufficient Contrast on Glass Surfaces (WCAG-compliant text over blur)
+9.4 Reduced Motion Mode (respects system setting)
+9.5 Font Size Controls (increase/decrease independent of device zoom)
+9.6 High Contrast Mode Toggle
+9.7 Alt Text for All Images and Icons with Meaning
+9.8 Multi-Language / RTL Layout Support
+
+================================================================================
+
+10. PERFORMANCE & INTERACTION FEEL
+================================================================================
+10.1 Skeleton Loading for Glass Cards (avoid blank flashes on blur-heavy UI)
+10.2 Optimistic UI Updates (cart, chat send, toggle actions feel instant)
+10.3 Pull-to-Refresh (order lists, chat, dashboards)
+10.4 Haptic Feedback on Key Actions (mobile — accept job, send message, confirm order)
+10.5 Smooth 60fps Transitions Between Views/Tabs
+10.6 Low-End Device Fallback (reduce blur intensity on low-power devices)
+10.7 Image and Asset Lazy Loading
+
+================================================================================
+
+================================================================================
+ PART VIII - ARTICLES & CONTENT FEATURES
+================================================================================
+
+================================================================================
+                    ARTICLES & CONTENT FEATURES - COMPLETE EDITION
+         BLOG · BUYING GUIDES · AI DISCOVERY · SHOPPABLE CONTENT · MODERATION
+================================================================================
+
+Articles power buying guides, how-tos, comparisons and store news across the
+marketplace. Content can be written by the platform's editorial team, or
+contributed by Vendors (product-specific guides), and is surfaced to Clients
+through browsing, search and the AI Chatbot.
+
+================================================================================
+
+1. ARTICLE DISCOVERY & READING (CLIENT-SIDE)
+================================================================================
+1.1 Article Listing Page (grid/list, filter by category)
+1.2 Article Detail / Reading View (clean, distraction-free layout)
+1.3 Featured Articles Section (homepage/storefront placement)
+1.4 Related Articles Section (by topic or product overlap)
+1.5 Related Products Embedded in Article (shoppable content)
+1.6 Reading Time Estimate
+1.7 Table of Contents (for long guides, jump-to-section)
+1.8 Article Search (by keyword, title, topic)
+1.9 Article Category and Tag Browsing
+1.10 Bookmark / Save Article to Read Later
+1.11 Share Article (link, social, WhatsApp-style share)
+1.12 Article Comments Section (optional, if enabled)
+1.13 Print / Export Article as PDF
+1.14 Font Size / Reading Mode Controls
+1.15 Recently Read Articles History
+1.16 Author Byline and Author Profile Page
+
+================================================================================
+
+2. ARTICLE DISCOVERY VIA AI CHATBOT
+================================================================================
+2.1 "Find articles about [topic]" Command
+2.2 "Show me buying guides for [product]" Command
+2.3 "How to [task]" Natural Language Query
+2.4 "[Product] vs [product]" Comparison Article Retrieval
+2.5 "Best [product] under $[price]" Listicle Retrieval
+2.6 "Latest blog posts" / "Popular articles this week" Command
+2.7 "Summarize this article" (AI-generated summary in chat)
+2.8 "Read [article title]" (open in chat or browser)
+2.9 Article Recommendations Based on Browsing/Purchase History
+2.10 Voice-Read Article Aloud (accessibility / hands-free)
+2.11 Article-to-Product Handoff ("add the recommended item to my cart")
+
+================================================================================
+
+3. ARTICLE TYPES & TEMPLATES
+================================================================================
+3.1 Standard Blog Post
+3.2 Buying Guide (structured: intro, criteria, picks, FAQ)
+3.3 Product Comparison Template (side-by-side table embedded)
+3.4 How-To / Tutorial Template (numbered steps, materials list)
+3.5 Listicle Template ("Best X under $Y")
+3.6 Recipe / Grocery-Use Article Template (ingredients link to products)
+3.7 Store News / Announcement Post
+3.8 Vendor Spotlight / Brand Story Template
+3.9 Seasonal / Campaign Content Template (holiday guides)
+3.10 Video Article / Embedded Video Post
+
+================================================================================
+
+4. ARTICLE CREATION & EDITING (EDITORIAL TOOLS)
+================================================================================
+4.1 Rich Text Editor (headings, lists, quotes, embeds)
+4.2 Media Library (images, video, reusable across articles)
+4.3 Image Upload with Alt Text and Cropping
+4.4 Product Embed Block (pull live product card into article, price auto-updates)
+4.5 Comparison Table Block Builder
+4.6 Call-to-Action Block (button linking to product/category/promo)
+4.7 Draft, Preview and Publish Workflow
+4.8 Scheduled Publishing
+4.9 Article Versioning / Revision History
+4.10 Co-Authoring / Multiple Contributors on One Article
+4.11 Internal Editorial Notes / Comments on Draft
+4.12 Content Templates Library (start from a template type)
+4.13 Duplicate Article
+4.14 Autosave While Editing
+
+================================================================================
+
+5. AI-ASSISTED CONTENT TOOLS
+================================================================================
+5.1 AI Article Draft Generator (from a topic or product list)
+5.2 AI Summary Generator (auto-create the chatbot-facing summary)
+5.3 AI Headline and Meta Description Suggestions
+5.4 AI Image Suggestion / Auto-Tagging
+5.5 AI Readability and Tone Check
+5.6 AI Product-to-Article Matching (suggest which products to embed)
+5.7 AI Translation for Multi-Language Publishing
+5.8 AI Content Freshness Alerts (flag outdated guides — discontinued products,
+    old prices)
+5.9 AI-Generated FAQ Section from Article Content
+5.10 AI Trending Topic Suggestions (based on search/chatbot query gaps)
+
+================================================================================
+
+6. TAXONOMY & ORGANIZATION
+================================================================================
+6.1 Article Category Manager
+6.2 Tag Manager
+6.3 Category/Tag Assignment per Article
+6.4 Featured/Pinned Article Ordering
+6.5 Content Collections (curated multi-article series, e.g. "Meal Prep Week")
+6.6 Cross-Linking Between Related Articles
+6.7 Article-to-Category and Article-to-Product Taxonomy Mapping
+
+================================================================================
+
+7. VENDOR CONTENT CONTRIBUTION
+================================================================================
+7.1 Vendor Article Submission (guest post on own products)
+7.2 Vendor Content Guidelines Access
+7.3 Submission Review Queue (Super Admin/editorial approval before publish)
+7.4 Vendor Article Performance Visibility (views, clicks to their products)
+7.5 Vendor Spotlight Request (ask editorial team to feature their brand)
+7.6 Product Seeding Coordination (send products to editorial for review articles)
+
+================================================================================
+
+8. MODERATION & PUBLISHING WORKFLOW (ADMIN/EDITORIAL)
+================================================================================
+8.1 Article Approval Queue (vendor and external contributor submissions)
+8.2 Approve / Reject with Feedback
+8.3 Content Policy and Style Guide Enforcement
+8.4 Plagiarism / Duplicate Content Check
+8.5 Comment Moderation (approve, hide, delete, block user)
+8.6 Flagged Content Review (reported articles/comments)
+8.7 Bulk Article Actions (publish, unpublish, archive)
+8.8 Article Status Management (draft, in review, scheduled, published, archived)
+8.9 Broken Link and Outdated Product Reference Checker
+
+================================================================================
+
+9. SEO & DISTRIBUTION
+================================================================================
+9.1 Article SEO Fields (meta title, description, URL slug)
+9.2 Open Graph / Social Preview Card Settings
+9.3 Canonical URL Management
+9.4 XML Sitemap Inclusion
+9.5 Structured Data / Article Schema Markup
+9.6 Newsletter Inclusion Toggle (feature article in email campaign)
+9.7 Social Media Auto-Post on Publish (optional integration)
+9.8 RSS Feed Generation
+
+================================================================================
+
+10. ENGAGEMENT & ANALYTICS
+================================================================================
+10.1 Article View Count and Read-Through Rate
+10.2 Time-on-Page / Scroll Depth Tracking
+10.3 Click-Through Rate to Embedded Products
+10.4 Conversion Attribution (sales originating from an article)
+10.5 Top Performing Articles Report
+10.6 Search Query Gaps Report (what people search for with no matching article)
+10.7 Comment and Share Engagement Metrics
+10.8 Author Performance Report (for editorial team)
+10.9 A/B Testing on Headlines/Thumbnails
+
+================================================================================
+
+11. NOTIFICATIONS
+================================================================================
+11.1 New Article Published Alert (to subscribed clients)
+11.2 Vendor Notification on Submission Status (approved/rejected)
+11.3 Editorial Notification on New Submission to Review
+11.4 Content Freshness Alert to Author (product discontinued/price stale)
+11.5 Comment Reply Notification
+11.6 Scheduled Publish Confirmation
+
+================================================================================
+
+12. ACCESSIBILITY & LOCALIZATION
+================================================================================
+12.1 Multi-Language Article Versions
+12.2 RTL Layout Support for Applicable Languages
+12.3 Alt Text Enforcement on All Article Images
+12.4 Screen Reader Optimized Reading View
+12.5 Adjustable Font Size in Reading Mode
+12.6 Captions/Transcripts for Embedded Video Articles
+
+================================================================================
